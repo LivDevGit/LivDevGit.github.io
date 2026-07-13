@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liviu Iorga — Indie iOS Developer & ML Engineer</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #fbfbfd;   /* Apple off-white */
+    --bg-alt:    #f5f5f7;   /* Apple gray section */
+    --ink:       #1d1d1f;   /* Apple near-black */
+    --ink-mute:  #6e6e73;   /* Apple secondary */
+    --ink-soft:  #86868b;   /* Apple tertiary */
+    --line:      #d2d2d7;   /* Apple divider */
+    --accent:    #0071e3;   /* Apple blue */
+    --accent-h:  #0077ed;
+    --green:     #34c759;   /* Apple green */
+    --purple:    #af52de;
+    --orange:    #ff9500;
+    --pink:      #ff2d55;
+  }
+
+  * {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .font-mono { font-family: 'JetBrains Mono', monospace !important; }
+  html { scroll-behavior: smooth; background: var(--bg); }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    letter-spacing: -0.011em;
+  }
+
+  /* Apple-style large display type */
+  .display {
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    font-weight: 700;
+  }
+  .display-lg {
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+    font-weight: 700;
+  }
+
+  /* Smooth Apple spring easing */
+  .apple-ease {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-scale {
+    opacity: 0;
+    transform: scale(0.96);
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal-scale.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Frosted glass navigation */
+  .glass-nav {
+    background: rgba(251, 251, 253, 0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  /* Apple button styles */
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    border-radius: 980px;
+    padding: 12px 24px;
+    font-weight: 500;
+    font-size: 15px;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-primary:hover {
+    background: var(--accent-h);
+    transform: scale(1.02);
+  }
+  .btn-secondary {
+    background: rgba(0,0,0,0.05);
+    color: var(--ink);
+    border-radius: 980px;
+    padding: 12px 24px;
+    font-weight: 500;
+    font-size: 15px;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-secondary:hover {
+    background: rgba(0,0,0,0.08);
+    transform: scale(1.02);
+  }
+  .btn-ghost {
+    color: var(--accent);
+    font-weight: 500;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.2s ease;
+  }
+  .btn-ghost:hover { color: var(--accent-h); }
+  .btn-ghost .arrow {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-ghost:hover .arrow {
+    transform: translateX(3px);
+  }
+
+  /* Feature card */
+  .feature-card {
+    background: white;
+    border-radius: 22px;
+    padding: 32px;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.03);
+  }
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+  }
+
+  /* Gradient text */
+  .grad-blue {
+    background: linear-gradient(135deg, #0071e3 0%, #af52de 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Product hero panel */
+  .product-hero {
+    border-radius: 28px;
+    overflow: hidden;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .product-hero:hover { transform: scale(1.005); }
+
+  /* Number badge */
+  .num-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0071e3, #af52de);
+    color: white;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0;
+    padding: 6px 14px;
+  }
+
+  /* Pill tags */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    background: rgba(0,0,0,0.05);
+    color: var(--ink);
+  }
+  .pill-blue   { background: rgba(0,113,227,0.08);  color: #0071e3; }
+  .pill-purple { background: rgba(175,82,222,0.08); color: #af52de; }
+  .pill-orange { background: rgba(255,149,0,0.10);  color: #b76a00; }
+  .pill-pink   { background: rgba(255,45,85,0.08);  color: #d70036; }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* Section eyebrow */
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  /* Ambient hero glow */
+  .hero-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    opacity: 0.35;
+  }
+
+  /* Phone container background variants (softer) */
+  .phone-bg-blue    { background: linear-gradient(160deg, #e8f0fe 0%, #f5f5f7 100%); }
+  .phone-bg-purple  { background: linear-gradient(160deg, #f4e8fe 0%, #f5f5f7 100%); }
+  .phone-bg-orange  { background: linear-gradient(160deg, #fef1e0 0%, #f5f5f7 100%); }
+  .phone-bg-pink    { background: linear-gradient(160deg, #fee8ee 0%, #f5f5f7 100%); }
+
+  /* Smooth pulse for "available" dot */
+  @keyframes softPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%      { transform: scale(1.4); opacity: 0.5; }
+  }
+  .pulse-dot { animation: softPulse 2s ease-in-out infinite; }
+
+  /* Focus states */
+  input:focus, textarea:focus, button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  input, textarea {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 15px;
+    color: var(--ink);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  input:hover, textarea:hover { border-color: #b0b0b8; }
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(0,113,227,0.15);
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-nav">
+  <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+    <button onclick="scrollToId('home')" class="flex items-center gap-2.5 group">
+      <div class="w-8 h-8 rounded-lg overflow-hidden bg-white ring-1 ring-black/5 apple-ease" style="transition: transform 0.4s;">
+        <img src="src/imports/IMG_0102.JPG" alt="Liviu Iorga logo" class="w-full h-full object-cover">
+      </div>
+      <span class="text-[15px] font-medium tracking-tight" style="color: var(--ink);">Liviu Iorga</span>
+    </button>
+    <div class="hidden md:flex items-center gap-8">
+      <button onclick="scrollToId('about')" class="text-[13px] font-normal apple-ease" style="color: var(--ink); transition: color 0.2s;" onmouseover="this.style.color='var(--ink-mute)'" onmouseout="this.style.color='var(--ink)'">About</button>
+      <button onclick="scrollToId('hire')" class="text-[13px] font-normal apple-ease" style="color: var(--ink);" onmouseover="this.style.color='var(--ink-mute)'" onmouseout="this.style.color='var(--ink)'">Hire</button>
+      <button onclick="scrollToId('apps')" class="text-[13px] font-normal apple-ease" style="color: var(--ink);" onmouseover="this.style.color='var(--ink-mute)'" onmouseout="this.style.color='var(--ink)'">Apps</button>
+      <button onclick="scrollToId('contact')" class="text-[13px] font-normal apple-ease" style="color: var(--ink);" onmouseover="this.style.color='var(--ink-mute)'" onmouseout="this.style.color='var(--ink)'">Contact</button>
+    </div>
+    <button onclick="scrollToId('contact')" class="hidden md:inline-flex btn-primary" style="padding: 6px 14px; font-size: 13px;">Get in touch</button>
+    <button id="mobileToggle" class="md:hidden p-2" onclick="toggleMobile()" aria-label="menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-black/5 px-6 py-4 space-y-1 bg-white">
+    <button onclick="scrollToId('about')" class="block w-full text-left py-2 text-sm">About</button>
+    <button onclick="scrollToId('hire')" class="block w-full text-left py-2 text-sm">Hire</button>
+    <button onclick="scrollToId('apps')" class="block w-full text-left py-2 text-sm">Apps</button>
+    <button onclick="scrollToId('contact')" class="block w-full text-left py-2 text-sm">Contact</button>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section id="home" class="relative pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden" style="background: var(--bg);">
+  <div class="hero-glow" style="width: 600px; height: 600px; background: #0071e3; top: -100px; left: 50%; transform: translateX(-50%);"></div>
+  <div class="hero-glow" style="width: 400px; height: 400px; background: #af52de; top: 100px; right: 10%; opacity: 0.2;"></div>
+
+  <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
+    <div class="reveal">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white ring-1 ring-black/5 shadow-sm mb-8">
+        <span class="relative flex h-2 w-2">
+          <span class="absolute inline-flex h-full w-full rounded-full pulse-dot" style="background: var(--green);"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2" style="background: var(--green);"></span>
+        </span>
+        <span class="text-[13px] font-medium" style="color: var(--ink);">Available for hire</span>
+      </div>
+    </div>
+
+    <h1 class="reveal display-lg text-[56px] md:text-[88px] lg:text-[104px] mb-6" style="color: var(--ink);">
+      Liviu Iorga.
+    </h1>
+
+    <h2 class="reveal display text-[28px] md:text-[44px] lg:text-[52px] mb-8" style="color: var(--ink-mute); font-weight: 600;">
+      Indie iOS Developer<br class="md:hidden">
+      <span class="hidden md:inline"> · </span>
+      <span class="grad-blue">ML Engineer</span>
+    </h2>
+
+    <p class="reveal text-[19px] md:text-[21px] leading-relaxed max-w-2xl mx-auto mb-10" style="color: var(--ink-mute); font-weight: 400;">
+      I build smart mobile apps powered by AI — from calorie trackers to retro cameras.
+      Four apps live on the App Store.
+    </p>
+
+    <div class="reveal flex flex-wrap items-center justify-center gap-3">
+      <button onclick="scrollToId('hire')" class="btn-primary">Hire me</button>
+      <button onclick="scrollToId('apps')" class="btn-ghost">See my apps <span class="arrow">›</span></button>
+    </div>
+
+    <!-- Marquee-style stat strip -->
+    <div class="reveal mt-16 flex flex-wrap items-center justify-center gap-x-10 gap-y-3">
+      <div class="flex items-center gap-2">
+        <span class="text-[15px] font-semibold" style="color: var(--ink);">4</span>
+        <span class="text-[13px]" style="color: var(--ink-soft);">apps on the App Store</span>
+      </div>
+      <span class="hidden md:inline w-px h-4" style="background: var(--line);"></span>
+      <div class="flex items-center gap-2">
+        <span class="text-[15px] font-semibold" style="color: var(--ink);">MSc</span>
+        <span class="text-[13px]" style="color: var(--ink-soft);">ML, Robotics & Control</span>
+      </div>
+      <span class="hidden md:inline w-px h-4" style="background: var(--line);"></span>
+      <div class="flex items-center gap-2">
+        <span class="text-[15px] font-semibold" style="color: var(--ink);">1+ yr</span>
+        <span class="text-[13px]" style="color: var(--ink-soft);">Teaching computer science</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ABOUT ==================== -->
+<section id="about" class="py-24 md:py-32" style="background: var(--bg-alt);">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="reveal text-center mb-16 md:mb-20">
+      <div class="eyebrow mb-4">About</div>
+      <h2 class="display text-[40px] md:text-[64px] max-w-3xl mx-auto" style="color: var(--ink);">
+        Engineer, teacher, and shipper —<br>
+        <span class="grad-blue">the whole package.</span>
+      </h2>
+    </div>
+
+    <div class="grid lg:grid-cols-5 gap-12 lg:gap-16 items-center">
+      <!-- Photo -->
+      <div class="reveal-scale lg:col-span-2 flex justify-center">
+        <div class="relative">
+          <!-- Soft ambient glow -->
+          <div class="absolute -inset-10 rounded-full blur-3xl opacity-40" style="background: radial-gradient(circle, #0071e3 0%, transparent 65%);"></div>
+
+          <!-- Photo -->
+          <div class="relative rounded-[32px] overflow-hidden shadow-2xl w-72 h-72 md:w-80 md:h-80 ring-1 ring-black/5">
+            <img src="src/imports/pozacv.JPG" alt="Liviu Iorga" class="w-full h-full object-cover apple-ease" style="transition: transform 0.7s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+          </div>
+
+          <!-- Floating card - Apps -->
+          <div class="absolute -top-4 -left-8 bg-white rounded-2xl px-4 py-3 shadow-xl ring-1 ring-black/5 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg,#0071e3,#af52de);">
+              <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            </div>
+            <div>
+              <div class="text-[11px] font-medium uppercase tracking-wider" style="color: var(--ink-soft);">Live</div>
+              <div class="text-[15px] font-semibold" style="color: var(--ink);">4 Apps</div>
+            </div>
+          </div>
+
+          <!-- Floating card - Available -->
+          <div class="absolute -bottom-4 -right-6 bg-white rounded-2xl px-4 py-3 shadow-xl ring-1 ring-black/5 flex items-center gap-2.5">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="absolute inline-flex h-full w-full rounded-full pulse-dot" style="background: var(--green);"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5" style="background: var(--green);"></span>
+            </span>
+            <span class="text-[13px] font-semibold" style="color: var(--ink);">Open to work</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bio -->
+      <div class="reveal lg:col-span-3 space-y-6">
+        <p class="text-[19px] md:text-[21px] leading-relaxed" style="color: var(--ink);">
+          I'm a software engineer with a background in <span class="font-semibold">automation and control systems</span>, currently pursuing a master's in <span class="font-semibold">Machine Learning, Robotics & Control</span>.
+        </p>
+        <p class="text-[17px] md:text-[19px] leading-relaxed" style="color: var(--ink-mute);">
+          I don't just study AI — I ship it. By day I teach computer science. By night I build with React Native, TypeScript, Firebase, and RevenueCat. Engineering rigor, a designer's eye, and a teacher's clarity — a rare mix that turns product ideas into products people actually use.
+        </p>
+
+        <div class="flex flex-wrap gap-2 pt-2">
+          <span class="pill">Indie Developer</span>
+          <span class="pill">iOS Apps</span>
+          <span class="pill">AI & ML</span>
+          <span class="pill">CS Teacher</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature cards grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-20">
+      <div class="reveal feature-card">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: rgba(0,113,227,0.08);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        </div>
+        <h3 class="text-[17px] font-semibold mb-2" style="color: var(--ink);">Shipping Real Apps</h3>
+        <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">4 apps live on the App Store — publishing, monetizing, iterating on real user data.</p>
+      </div>
+      <div class="reveal feature-card">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: rgba(175,82,222,0.08);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#af52de" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 0 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 0 1 12 18Z"/></svg>
+        </div>
+        <h3 class="text-[17px] font-semibold mb-2" style="color: var(--ink);">AI-First Thinking</h3>
+        <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">From computer vision (YOLOv8) to LLM-powered UX — I ship AI features, not demos.</p>
+      </div>
+      <div class="reveal feature-card">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: rgba(52,199,89,0.10);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 class="text-[17px] font-semibold mb-2" style="color: var(--ink);">Teaching & Sharing</h3>
+        <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">CS teacher with 1+ year in the classroom. I translate complex tech into results.</p>
+      </div>
+      <div class="reveal feature-card">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: rgba(255,149,0,0.10);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#ff9500" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <h3 class="text-[17px] font-semibold mb-2" style="color: var(--ink);">Full-Stack Mobile</h3>
+        <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">React Native, TypeScript, Firebase, RevenueCat — from idea to App Store, end-to-end.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== WHY HIRE ME ==================== -->
+<section id="hire" class="py-24 md:py-32" style="background: var(--bg);">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="reveal text-center mb-16 md:mb-20">
+      <div class="eyebrow mb-4">For hiring managers</div>
+      <h2 class="display text-[40px] md:text-[64px] max-w-3xl mx-auto" style="color: var(--ink);">
+        Why teams<br>
+        <span class="grad-blue">hire me.</span>
+      </h2>
+      <p class="text-[19px] max-w-2xl mx-auto mt-6" style="color: var(--ink-mute);">
+        One engineer, three edges: real shipping experience, deep AI/ML fundamentals, and the communication of a teacher.
+      </p>
+    </div>
+
+    <!-- Stat strip -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16 md:mb-20">
+      <div class="reveal feature-card text-center" style="padding: 24px 16px;">
+        <div class="display text-[44px] mb-1 grad-blue">4</div>
+        <div class="text-[13px]" style="color: var(--ink-mute);">Apps on the App Store</div>
+      </div>
+      <div class="reveal feature-card text-center" style="padding: 24px 16px;">
+        <div class="display text-[44px] mb-1 grad-blue">1+ yr</div>
+        <div class="text-[13px]" style="color: var(--ink-mute);">Teaching CS</div>
+      </div>
+      <div class="reveal feature-card text-center" style="padding: 24px 16px;">
+        <div class="display text-[44px] mb-1 grad-blue">MSc</div>
+        <div class="text-[13px]" style="color: var(--ink-mute);">ML & Robotics (WIP)</div>
+      </div>
+      <div class="reveal feature-card text-center" style="padding: 24px 16px;">
+        <div class="display text-[36px] md:text-[36px] mb-1 grad-blue">End-to-end</div>
+        <div class="text-[13px]" style="color: var(--ink-mute);">Design → Ship → Monetize</div>
+      </div>
+    </div>
+
+    <!-- Value grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-16 md:mb-20">
+      <div class="reveal feature-card">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: rgba(0,113,227,0.08);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+        </div>
+        <h3 class="text-[19px] font-semibold mb-2" style="color: var(--ink);">I ship — fast.</h3>
+        <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">From blank Figma to App Store in weeks, not quarters. Four production apps prove it. You get a builder who closes tickets, not one who opens debates.</p>
+      </div>
+      <div class="reveal feature-card">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: rgba(175,82,222,0.08);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#af52de" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+        </div>
+        <h3 class="text-[19px] font-semibold mb-2" style="color: var(--ink);">AI that solves problems.</h3>
+        <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">Computer vision, LLM UX, on-device inference — I integrate ML where it moves the metric, not where it looks impressive on a slide.</p>
+      </div>
+      <div class="reveal feature-card">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: rgba(52,199,89,0.10);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m3 9 2.45-4.9A2 2 0 0 1 7.24 3h9.52a2 2 0 0 1 1.79 1.1L21 9"/></svg>
+        </div>
+        <h3 class="text-[19px] font-semibold mb-2" style="color: var(--ink);">Real product experience.</h3>
+        <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">App Store submissions, RevenueCat subscriptions, Firebase infra, analytics, retention — I know what breaks in production because I own the pager.</p>
+      </div>
+      <div class="reveal feature-card">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: rgba(255,149,0,0.10);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#ff9500" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <h3 class="text-[19px] font-semibold mb-2" style="color: var(--ink);">Communicates like a teacher.</h3>
+        <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">A year in the classroom means I explain trade-offs to PMs, execs, and juniors clearly. No jargon walls, no black boxes, no ego.</p>
+      </div>
+      <div class="reveal feature-card">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: rgba(255,45,85,0.08);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#ff2d55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </div>
+        <h3 class="text-[19px] font-semibold mb-2" style="color: var(--ink);">Full-stack mobile, one hire.</h3>
+        <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">React Native, TypeScript, Firebase, RevenueCat, native modules, CI/CD. One person covers the ground it usually takes two or three to hold.</p>
+      </div>
+      <div class="reveal feature-card">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: rgba(0,113,227,0.08);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <h3 class="text-[19px] font-semibold mb-2" style="color: var(--ink);">Engineering discipline.</h3>
+        <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">Automation & control systems background — I think in systems, feedback loops, and edge cases. Clean architecture, tested code, sane logs.</p>
+      </div>
+    </div>
+
+    <!-- Ideal for panel -->
+    <div class="reveal rounded-[28px] p-8 md:p-12 relative overflow-hidden" style="background: linear-gradient(135deg, #f5f5f7 0%, #ffffff 60%, #e8f0fe 100%);">
+      <div class="grid md:grid-cols-3 gap-8 items-start relative z-10">
+        <div class="md:col-span-1">
+          <div class="eyebrow mb-4">Best fit</div>
+          <h3 class="display text-[28px] md:text-[36px] mb-3" style="color: var(--ink);">Great match if you're a…</h3>
+          <p class="text-[15px]" style="color: var(--ink-mute);">Reach out — first conversation is free and useful either way.</p>
+        </div>
+
+        <ul class="md:col-span-2 grid sm:grid-cols-2 gap-3">
+          <li class="flex items-start gap-3 bg-white/70 backdrop-blur rounded-2xl px-4 py-3 ring-1 ring-black/5">
+            <div class="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style="background: var(--accent);"></div>
+            <span class="text-[14px] leading-snug" style="color: var(--ink);">Startups needing a founding mobile engineer</span>
+          </li>
+          <li class="flex items-start gap-3 bg-white/70 backdrop-blur rounded-2xl px-4 py-3 ring-1 ring-black/5">
+            <div class="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style="background: var(--accent);"></div>
+            <span class="text-[14px] leading-snug" style="color: var(--ink);">Scale-ups adding AI features to existing apps</span>
+          </li>
+          <li class="flex items-start gap-3 bg-white/70 backdrop-blur rounded-2xl px-4 py-3 ring-1 ring-black/5">
+            <div class="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style="background: var(--accent);"></div>
+            <span class="text-[14px] leading-snug" style="color: var(--ink);">Product teams launching an iOS MVP</span>
+          </li>
+          <li class="flex items-start gap-3 bg-white/70 backdrop-blur rounded-2xl px-4 py-3 ring-1 ring-black/5">
+            <div class="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style="background: var(--accent);"></div>
+            <span class="text-[14px] leading-snug" style="color: var(--ink);">Companies exploring AI/ML integrations</span>
+          </li>
+          <li class="flex items-start gap-3 bg-white/70 backdrop-blur rounded-2xl px-4 py-3 ring-1 ring-black/5">
+            <div class="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style="background: var(--accent);"></div>
+            <span class="text-[14px] leading-snug" style="color: var(--ink);">Freelance & consulting engagements</span>
+          </li>
+        </ul>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-10 pt-8 border-t border-black/5 relative z-10">
+        <button onclick="scrollToId('contact')" class="btn-primary">Start a conversation</button>
+        <button onclick="scrollToId('apps')" class="btn-secondary">See the shipped work</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== APPS ==================== -->
+<section id="apps" class="py-24 md:py-32" style="background: var(--bg-alt);">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="reveal text-center mb-16 md:mb-20">
+      <div class="eyebrow mb-4">The work</div>
+      <h2 class="display text-[40px] md:text-[64px] max-w-3xl mx-auto" style="color: var(--ink);">
+        Four apps.<br>
+        <span class="grad-blue">Each solves a real problem.</span>
+      </h2>
+    </div>
+
+    <div class="space-y-6">
+      <!-- Nura -->
+      <div class="reveal product-hero grid md:grid-cols-2 items-stretch phone-bg-blue">
+        <div class="p-8 md:p-12 flex flex-col justify-between gap-8">
+          <div>
+            <span class="pill pill-blue mb-4">Nutrition · AI</span>
+            <h3 class="display text-[28px] md:text-[40px] mb-3" style="color: var(--ink);">Nura</h3>
+            <p class="text-[17px] font-medium mb-3" style="color: var(--ink);">Smart Calorie Tracker</p>
+            <p class="text-[15px] leading-relaxed" style="color: var(--ink-mute);">An AI-powered nutrition tracker that lets you log meals by photo or voice, tracks macros, and gives personalized dietary insights. Built with React Native, Firebase, and a custom food database.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="https://apps.apple.com/in/app/nura-smart-calorie-tracker/id6770693757" target="_blank" class="btn-primary inline-flex items-center gap-2">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              Download
+            </a>
+            <span class="text-[13px]" style="color: var(--ink-soft);">React Native · Firebase · RevenueCat</span>
+          </div>
+        </div>
+        <div class="flex items-end justify-center p-4 md:p-8 min-h-[380px]">
+          <div class="flex items-end gap-2">
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:240px;"><img src="src/imports/0x0ss.png" class="w-full h-full object-cover object-top" alt=""></div>
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:280px;"><img src="src/imports/0x0ss__4_.png" class="w-full h-full object-cover object-top" alt=""></div>
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:280px;"><img src="src/imports/0x0ss__5_.png" class="w-full h-full object-cover object-top" alt=""></div>
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:240px;"><img src="src/imports/0x0ss__6_.png" class="w-full h-full object-cover object-top" alt=""></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verve -->
+      <div class="reveal product-hero grid md:grid-cols-2 items-stretch phone-bg-purple">
+        <div class="p-8 md:p-12 flex flex-col justify-between gap-8 md:order-2">
+          <div>
+            <span class="pill pill-purple mb-4">Computer Vision · AI</span>
+            <h3 class="display text-[28px] md:text-[40px] mb-3" style="color: var(--ink);">Verve</h3>
+            <p class="text-[17px] font-medium mb-3" style="color: var(--ink);">Defy your Fridge</p>
+            <p class="text-[15px] leading-relaxed" style="color: var(--ink-mute);">Point your camera at any ingredients and Verve generates creative recipes using computer vision and AI. No more "what do I cook today?" Built with React Native and YOLOv8-based detection.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="https://apps.apple.com/in/app/verve-defy-your-fridge/id6768292425" target="_blank" class="btn-primary inline-flex items-center gap-2" style="background:#af52de;">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              Download
+            </a>
+            <span class="text-[13px]" style="color: var(--ink-soft);">React Native · YOLOv8</span>
+          </div>
+        </div>
+        <div class="flex items-end justify-center p-4 md:p-8 md:order-1 min-h-[380px]">
+          <div class="flex items-end gap-2">
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:240px;"><img src="src/imports/verve1.png" class="w-full h-full object-cover object-top" alt=""></div>
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:280px;"><img src="src/imports/verve2.png" class="w-full h-full object-cover object-top" alt=""></div>
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:280px;"><img src="src/imports/verve3.png" class="w-full h-full object-cover object-top" alt=""></div>
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:240px;"><img src="src/imports/verve4.png" class="w-full h-full object-cover object-top" alt=""></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RetroSnap -->
+      <div class="reveal product-hero grid md:grid-cols-2 items-stretch phone-bg-orange">
+        <div class="p-8 md:p-12 flex flex-col justify-between gap-8">
+          <div>
+            <span class="pill pill-orange mb-4">Photography · Skia</span>
+            <h3 class="display text-[28px] md:text-[40px] mb-3" style="color: var(--ink);">RetroSnap</h3>
+            <p class="text-[17px] font-medium mb-3" style="color: var(--ink);">Time in a Frame</p>
+            <p class="text-[15px] leading-relaxed" style="color: var(--ink-mute);">A retro film camera app that applies authentic Fuji-style effects to your photos. Built for the aesthetic-obsessed iPhone photographer.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="https://apps.apple.com/in/app/retrosnap-time-in-a-frame/id6771443625" target="_blank" class="btn-primary inline-flex items-center gap-2" style="background:#ff9500;">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              Download
+            </a>
+            <span class="text-[13px]" style="color: var(--ink-soft);">React Native · Skia</span>
+          </div>
+        </div>
+        <div class="flex items-end justify-center p-4 md:p-8 min-h-[380px]">
+          <div class="flex items-end gap-2">
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:240px;"><img src="src/imports/retro1.png" class="w-full h-full object-cover object-top" alt=""></div>
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:280px;"><img src="src/imports/retro2.png" class="w-full h-full object-cover object-top" alt=""></div>
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:280px;"><img src="src/imports/retro3.png" class="w-full h-full object-cover object-top" alt=""></div>
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:240px;"><img src="src/imports/retro4.png" class="w-full h-full object-cover object-top" alt=""></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Echoes -->
+      <div class="reveal product-hero grid md:grid-cols-2 items-stretch phone-bg-pink">
+        <div class="p-8 md:p-12 flex flex-col justify-between gap-8 md:order-2">
+          <div>
+            <span class="pill pill-pink mb-4">Mental Health · Firebase</span>
+            <h3 class="display text-[28px] md:text-[40px] mb-3" style="color: var(--ink);">Echoes</h3>
+            <p class="text-[17px] font-medium mb-3" style="color: var(--ink);">Listen to yourself</p>
+            <p class="text-[15px] leading-relaxed" style="color: var(--ink-mute);">A mood journal that helps you track your emotional patterns over time. Log emotions daily, visualize your mood history, and develop self-awareness.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="https://apps.apple.com/in/app/echoes-listen-to-yourself/id6773039017" target="_blank" class="btn-primary inline-flex items-center gap-2" style="background:#ff2d55;">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              Download
+            </a>
+            <span class="text-[13px]" style="color: var(--ink-soft);">React Native · Firebase</span>
+          </div>
+        </div>
+        <div class="flex items-end justify-center p-4 md:p-8 md:order-1 min-h-[380px]">
+          <div class="flex items-end gap-2">
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:240px;"><img src="src/imports/echoes1.png" class="w-full h-full object-cover object-top" alt=""></div>
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:280px;"><img src="src/imports/echoes2.png" class="w-full h-full object-cover object-top" alt=""></div>
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:280px;"><img src="src/imports/echoes3.png" class="w-full h-full object-cover object-top" alt=""></div>
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:240px;"><img src="src/imports/echoes4.png" class="w-full h-full object-cover object-top" alt=""></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section id="contact" class="py-24 md:py-32" style="background: var(--bg);">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="reveal text-center mb-16 md:mb-20">
+      <div class="eyebrow mb-4">Contact</div>
+      <h2 class="display text-[40px] md:text-[64px] max-w-3xl mx-auto" style="color: var(--ink);">
+        Let's talk about<br>
+        <span class="grad-blue">your next app.</span>
+      </h2>
+      <p class="text-[19px] mt-6 max-w-xl mx-auto" style="color: var(--ink-mute);">
+        Open to freelance projects, consulting, and conversations about AI apps.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 md:gap-10">
+      <!-- Form -->
+      <div class="reveal feature-card" style="padding: 32px;">
+        <h3 class="text-[19px] font-semibold mb-6" style="color: var(--ink);">Send me a message</h3>
+        <!--
+          ============ SETUP: Web3Forms ============
+          1. Go to https://web3forms.com and paste your email to get a free access key.
+          2. Replace YOUR_ACCESS_KEY_HERE below with the key you receive by email.
+          =========================================
+        -->
+        <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" class="space-y-4">
+          <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+          <input type="hidden" name="from_name" value="Portfolio Contact Form">
+          <input type="checkbox" name="botcheck" style="display:none">
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="text-[13px] font-medium mb-1.5 block" style="color: var(--ink);">First Name</label>
+              <input required name="first_name" type="text" placeholder="Your first name" class="w-full">
+            </div>
+            <div>
+              <label class="text-[13px] font-medium mb-1.5 block" style="color: var(--ink);">Last Name</label>
+              <input required name="last_name" type="text" placeholder="Your last name" class="w-full">
+            </div>
+          </div>
+          <div>
+            <label class="text-[13px] font-medium mb-1.5 block" style="color: var(--ink);">Email</label>
+            <input required name="email" type="email" placeholder="you@example.com" class="w-full">
+          </div>
+          <div>
+            <label class="text-[13px] font-medium mb-1.5 block" style="color: var(--ink);">Subject</label>
+            <input required name="subject" type="text" placeholder="App idea or project discussion" class="w-full">
+          </div>
+          <div>
+            <label class="text-[13px] font-medium mb-1.5 block" style="color: var(--ink);">Message</label>
+            <textarea required name="message" rows="4" placeholder="Tell me about your project or idea…" class="w-full"></textarea>
+          </div>
+          <button type="submit" id="submitBtn" class="btn-primary w-full" style="padding: 14px;">
+            <span id="submitText">Send Message</span>
+          </button>
+          <div id="formStatus" class="text-[13px] text-center hidden"></div>
+        </form>
+      </div>
+
+      <!-- Info -->
+      <div class="reveal space-y-4">
+        <h3 class="text-[19px] font-semibold mb-2" style="color: var(--ink);">Let's connect</h3>
+        <p class="text-[15px] leading-relaxed mb-6" style="color: var(--ink-mute);">
+          I'm available for freelance mobile development and AI integrations. Whether you have an app idea or just want to talk about indie dev, I'm listening.
+        </p>
+
+        <a href="mailto:contact.liviuiorga@gmail.com" class="feature-card flex items-center gap-4" style="padding: 20px 24px;">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background: rgba(0,113,227,0.08);">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+          </div>
+          <div>
+            <div class="text-[12px] font-medium uppercase tracking-wider mb-0.5" style="color: var(--ink-soft);">Email</div>
+            <div class="text-[15px] font-medium" style="color: var(--ink);">contact.liviuiorga@gmail.com</div>
+          </div>
+        </a>
+
+        <a href="tel:+40775103379" class="feature-card flex items-center gap-4" style="padding: 20px 24px;">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background: rgba(52,199,89,0.10);">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="text-[12px] font-medium uppercase tracking-wider mb-0.5" style="color: var(--ink-soft);">Phone</div>
+            <div class="text-[15px] font-medium" style="color: var(--ink);">0775 103 379</div>
+          </div>
+        </a>
+
+        <div class="feature-card flex items-center gap-4" style="padding: 20px 24px;">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background: rgba(175,82,222,0.08);">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#af52de" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="text-[12px] font-medium uppercase tracking-wider mb-0.5" style="color: var(--ink-soft);">Location</div>
+            <div class="text-[15px] font-medium" style="color: var(--ink);">Iași, Romania</div>
+          </div>
+        </div>
+
+        <div class="pt-4">
+          <div class="text-[13px] font-medium mb-3" style="color: var(--ink);">Follow me</div>
+          <div class="flex gap-2">
+            <a href="https://github.com/LivDevGit" target="_blank" class="w-10 h-10 rounded-full bg-white ring-1 ring-black/5 hover:ring-black/15 flex items-center justify-center apple-ease" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" style="color: var(--ink);"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8 0 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.9 5.6-5.5 5.9.4.4.8 1.1.8 2.3v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/liviu-andrei-iorga-panaite-36214b2b6" target="_blank" class="w-10 h-10 rounded-full bg-white ring-1 ring-black/5 hover:ring-black/15 flex items-center justify-center apple-ease" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" style="color: var(--ink);"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2M8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75M19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
+            </a>
+            <a href="mailto:contact.liviuiorga@gmail.com" class="w-10 h-10 rounded-full bg-white ring-1 ring-black/5 hover:ring-black/15 flex items-center justify-center apple-ease" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--ink);"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="py-10" style="background: var(--bg-alt); border-top: 1px solid var(--line);">
+  <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="text-[12px]" style="color: var(--ink-soft);">
+      © 2026 Liviu Iorga. All rights reserved.
+    </div>
+    <div class="text-[12px]" style="color: var(--ink-soft);">
+      Designed &amp; built in Iași, Romania.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  function scrollToId(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    const menu = document.getElementById('mobileMenu');
+    if (menu) menu.classList.add('hidden');
+  }
+  function toggleMobile() {
+    document.getElementById('mobileMenu').classList.toggle('hidden');
+  }
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal, .reveal-scale').forEach(el => io.observe(el));
+
+  // Contact form — Web3Forms
+  (function() {
+    const form = document.getElementById('contactForm');
+    const btn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('submitText');
+    const status = document.getElementById('formStatus');
+    if (!form) return;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const accessKey = form.querySelector('input[name="access_key"]').value;
+      if (!accessKey || accessKey === 'YOUR_ACCESS_KEY_HERE') {
+        status.className = 'text-[13px] text-center';
+        status.style.color = '#ff9500';
+        status.classList.remove('hidden');
+        status.textContent = 'Form not configured yet. Please email contact.liviuiorga@gmail.com directly.';
+        return;
+      }
+      btn.disabled = true;
+      btn.style.opacity = '0.6';
+      btnText.textContent = 'Sending…';
+      status.classList.add('hidden');
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: new FormData(form),
+        });
+        const data = await res.json();
+        if (data.success) {
+          status.className = 'text-[13px] text-center';
+          status.style.color = '#34c759';
+          status.textContent = '✓ Message sent — I\'ll reply within 24h.';
+          form.reset();
+        } else {
+          throw new Error(data.message || 'Send failed');
+        }
+      } catch (err) {
+        status.className = 'text-[13px] text-center';
+        status.style.color = '#ff2d55';
+        status.textContent = 'Something went wrong. Email me at contact.liviuiorga@gmail.com';
+      } finally {
+        status.classList.remove('hidden');
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        btnText.textContent = 'Send Message';
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
