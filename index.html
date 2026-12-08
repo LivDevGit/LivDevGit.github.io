@@ -184,16 +184,10 @@
 
   /* ---------- Tags ---------- */
   .tags { font-size: 15px; color: var(--ink-mute); line-height: 1.8; }
-  .tags span:not(:last-child)::after {
-    content: "\00a0/ ";
-    content: "\00a0/ " / "";
-    color: var(--line-strong);
-    margin-right: 2px;
-  }
 
   /* ---------- App shelf (hero) ---------- */
   .shelf li + li { border-top: 1px solid var(--line); }
-  @media (min-width: 640px) {
+  @media (min-width: 1024px) {
     .shelf li + li { border-top: 0; border-left: 1px solid var(--line); }
     .shelf a { padding-left: 16px; padding-right: 16px; }
     .shelf li:first-child a { margin-left: -16px; }
@@ -215,8 +209,24 @@
   .app-icon { border-radius: 22%; box-shadow: 0 0 0 1px rgba(26,25,23,0.08); }
   .app-elyr .app-icon { box-shadow: 0 0 0 1px rgba(244,241,234,0.2); }
   .note { border-top: 1px solid rgba(26,25,23,0.14); }
-  .app-stats { border-top: 1px solid rgba(244,241,234,0.18); }
-  .app-stats > div + div { border-left: 1px solid rgba(244,241,234,0.18); }
+  .app-stats { border-top: 1px solid rgba(26,25,23,0.14); }
+  .app-stats > div + div { border-left: 1px solid rgba(26,25,23,0.14); }
+  .app-elyr .app-stats, .app-elyr .app-stats > div + div { border-color: rgba(244,241,234,0.18); }
+
+  /* Research stats: one column on phones, two from 640px */
+  .stat-grid { display: grid; border-top: 1px solid var(--ink); }
+  .stat-grid > div { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .stat-grid > div:last-child { border-bottom: 0; }
+  @media (min-width: 640px) {
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+    .stat-grid > div:nth-child(odd) { padding-right: 16px; }
+    .stat-grid > div:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--line); }
+    .stat-grid > div:nth-last-child(-n+2) { border-bottom: 0; }
+  }
+
+  /* Tech stacks (mono) and skill lists (sans): items set apart by wide gaps, never broken inside, no separator glyphs */
+  .stack, .tags { display: flex; flex-wrap: wrap; column-gap: 1.25em; row-gap: 0.15em; }
+  .stack span, .tags span { white-space: nowrap; }
 
   /* Screenshots sit in a row and bleed off the bottom of the panel */
   .shots {
@@ -232,7 +242,7 @@
     scrollbar-color: var(--line-strong) transparent;
   }
   @media (min-width: 768px) {
-    .shots { height: 420px; justify-content: center; padding: 48px 48px 0; }
+    .shots { height: 420px; justify-content: safe center; padding: 48px 48px 0; }
   }
   .shot {
     flex: 0 0 auto;
@@ -301,20 +311,21 @@
     background: #fff;
     box-shadow: 0 2px 8px rgba(26,25,23,0.35);
   }
+  .compare { cursor: ew-resize; }
   .compare input[type="range"] {
     position: absolute;
     inset: 0;
     width: 100%; height: 100%;
     margin: 0;
     opacity: 0;
-    cursor: ew-resize;
+    pointer-events: none;  /* pointer input is handled on .compare; the range serves keyboard and screen readers */
   }
   .compare:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
   .compare .tag {
     position: absolute;
     top: 10px;
     padding: 3px 8px;
-    border-radius: 4px;
+    border-radius: 6px;
     font-size: 12px;
     font-weight: 500;
     background: rgba(26,25,23,0.72);
@@ -323,7 +334,8 @@
   }
   .pick {
     min-height: 44px;
-    padding: 8px 14px;
+    padding: 8px;
+    text-align: center;
     border-radius: 6px;
     font-size: 13px;
     font-weight: 500;
@@ -373,7 +385,9 @@
   .field .err[hidden] { display: none; }
   .chip { position: relative; }
   .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chip { display: flex; }
   .chip span {
+    flex: 1;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -388,10 +402,27 @@
   .chip span:hover { box-shadow: inset 0 0 0 1px var(--ink); }
   .chip input:checked + span { background: var(--ink); color: var(--paper); box-shadow: none; }
   .chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #formStatus:empty { display: none; }
   #formStatus a { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Skip link */
+  .skip {
+    position: absolute;
+    left: 16px; top: 8px;
+    z-index: 60;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 15px;
+    font-weight: 500;
+    transform: translateY(-200%);
+  }
+  .skip:focus { transform: none; }
 </style>
 </head>
 <body>
+<a href="#main" class="skip">Skip to content</a>
 
 <!-- Icons used more than once -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -426,9 +457,9 @@
   </div>
 </nav>
 
-<main>
+<main id="main">
 <!-- ==================== HERO ==================== -->
-<section id="home" class="pt-24 pb-14 md:pt-32 md:pb-16">
+<section id="home" class="pt-24 md:pt-32">
   <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-12 gap-10 items-end">
     <div class="md:col-span-8">
       <img src="assets/img/avatar.webp" alt="Liviu Iorga" width="256" height="256" class="md:hidden w-16 h-16 object-cover mb-6" style="border-radius: 50%;">
@@ -436,7 +467,7 @@
       <h1 class="serif display mb-6 max-w-[15ch]">Liviu Iorga builds native iOS apps with AI inside.</h1>
 
       <p class="text-[17px] md:text-[20px] leading-relaxed max-w-[44ch] mb-9 mute">
-        iOS developer and ML engineer. I design, build and ship apps on my own, and train the models that run inside them.
+        I’m an iOS developer and ML engineer: I design, build and ship apps on my own, and train the models that run inside them.
       </p>
 
       <div class="flex flex-wrap items-center gap-6 mb-8">
@@ -446,7 +477,7 @@
 
       <p class="flex items-start gap-2.5 text-[15px] leading-6 mute">
         <span class="inline-block w-2 h-2 rounded-full shrink-0 mt-2" style="background: var(--accent);" aria-hidden="true"></span>
-        <span>Available now for full-time mobile and AI roles, and freelance work. Based in Iași, Romania (EET).</span>
+        <span>Available now for full-time mobile and AI roles, and freelance work. Based in Iași, Romania (EET); open to remote work and relocation.</span>
       </p>
     </div>
 
@@ -457,7 +488,7 @@
 
   <!-- App shelf: the proof, above the fold -->
   <div class="max-w-6xl mx-auto px-6 mt-12 md:mt-16">
-    <ul class="shelf grid sm:grid-cols-3 rule" aria-label="Featured apps on the App Store">
+    <ul class="shelf grid lg:grid-cols-3 rule" aria-label="Featured apps on the App Store">
       <li>
         <a href="https://apps.apple.com/app/elyr-aesthetic-home-widgets/id6796691588" target="_blank" rel="noopener" class="flex items-center gap-4 py-5">
           <img src="assets/img/elyr-icon.webp" alt="" width="128" height="128" class="app-icon w-12 h-12 shrink-0">
@@ -496,11 +527,11 @@
 </section>
 
 <!-- ==================== APPS ==================== -->
-<section id="apps" class="py-16 md:py-20">
+<section id="apps" class="pt-16 md:pt-20">
   <div class="max-w-6xl mx-auto px-6">
     <header class="sec-head">
       <h2 class="serif">Shipped apps</h2>
-      <p>Six apps live on the App Store since May 2026, each designed, built and shipped solo. Three are featured here; Verve, Forma and Echoes are the others. <a href="https://apps.apple.com/developer/liviu-iorga/id1896557716" target="_blank" rel="noopener" class="link whitespace-nowrap" style="color: var(--ink);">All six ↗<span class="sr-only"> on the App Store (opens in a new tab)</span></a></p>
+      <p>Six apps live on the App Store since May 2026. Three are featured here; Verve, Forma and Echoes are the others. <a href="https://apps.apple.com/developer/liviu-iorga/id1896557716" target="_blank" rel="noopener" class="link whitespace-nowrap" style="color: var(--ink);">All six ↗<span class="sr-only"> on the App Store (opens in a new tab)</span></a></p>
     </header>
 
     <div class="space-y-6">
@@ -515,9 +546,9 @@
             <p class="text-[17px] font-medium mb-1">Aesthetic Home Widgets</p>
             <p class="text-[15px] mute mb-8">Widgets for iPhone, iPad and Mac</p>
             <dl class="app-stats grid grid-cols-3 nums">
-              <div class="flex flex-col justify-between pt-4 pr-3"><dt class="text-[13px] mute">Downloads</dt><dd class="serif text-[26px] sm:text-[36px] mt-1">1,000+</dd></div>
-              <div class="flex flex-col justify-between pt-4 px-3"><dt class="text-[13px] mute">Pro purchases</dt><dd class="serif text-[26px] sm:text-[36px] mt-1">80+</dd></div>
-              <div class="flex flex-col justify-between pt-4 pl-3"><dt class="text-[13px] mute">Free to Pro</dt><dd class="serif text-[26px] sm:text-[36px] mt-1">~8%</dd></div>
+              <div class="flex flex-col justify-between pt-4 pr-3"><dt class="text-[13px] mute">Downloads</dt><dd class="serif text-[26px] lg:text-[36px] mt-1 whitespace-nowrap">1,000+</dd></div>
+              <div class="flex flex-col justify-between pt-4 px-3"><dt class="text-[13px] mute">Pro purchases</dt><dd class="serif text-[26px] lg:text-[36px] mt-1 whitespace-nowrap">80+</dd></div>
+              <div class="flex flex-col justify-between pt-4 pl-3"><dt class="text-[13px] mute">Free to Pro</dt><dd class="serif text-[26px] lg:text-[36px] mt-1 whitespace-nowrap">~8%</dd></div>
             </dl>
             <p class="text-[13px] mute mt-3">First month after launch (Aug 15, 2026), with no paid acquisition.</p>
           </div>
@@ -525,11 +556,11 @@
             <p class="text-[15px] leading-relaxed mute max-w-[54ch]">Forty-five widgets in twelve styles and fourteen typefaces, for the Home Screen, Lock Screen and Dynamic Island. Interactive widgets, Live Activities, and private by design: health, calendar and mood data never leave the device. One payment, not another subscription.</p>
             <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
               <a href="https://apps.apple.com/app/elyr-aesthetic-home-widgets/id6796691588" target="_blank" rel="noopener" class="btn"><svg class="w-4 h-4" aria-hidden="true"><use href="#i-apple"/></svg>Download on the App Store<span class="sr-only"> (Elyr, opens in a new tab)</span></a>
-              <span class="mono mute">Swift · SwiftUI · WidgetKit · RevenueCat</span>
+              <span class="stack mono mute"><span>Swift</span><span>SwiftUI</span><span>WidgetKit</span><span>RevenueCat</span></span>
             </div>
           </div>
         </div>
-        <div class="shots" tabindex="0" role="region" aria-label="Elyr screenshots">
+        <div class="shots" role="region" aria-label="Elyr screenshots">
           <div class="shot"><img src="assets/img/elyr1.webp" alt="Elyr clock widget on the Lock Screen" width="480" height="1040" loading="lazy"></div>
           <div class="shot"><img src="assets/img/elyr2.webp" alt="Elyr widgets on a Home Screen" width="480" height="1040" loading="lazy"></div>
           <div class="shot"><img src="assets/img/elyr3.webp" alt="Elyr widgets in a dark style" width="480" height="1040" loading="lazy"></div>
@@ -545,18 +576,23 @@
               <h3 class="serif text-[26px] sm:text-[36px]">Grade Studio</h3>
             </div>
             <p class="text-[17px] font-medium mb-1">AI color grading and film camera</p>
-            <p class="text-[15px] mute">Photography, with on-device AI</p>
+            <p class="text-[15px] mute mb-8">Photography, with on-device AI</p>
+            <dl class="app-stats grid grid-cols-3 nums">
+              <div class="flex flex-col justify-between pt-4 pr-3"><dt class="text-[13px] mute">Looks tried per photo</dt><dd class="serif text-[26px] lg:text-[36px] mt-1 whitespace-nowrap">14</dd></div>
+              <div class="flex flex-col justify-between pt-4 px-3"><dt class="text-[13px] mute">AI picks per photo</dt><dd class="serif text-[26px] lg:text-[36px] mt-1 whitespace-nowrap">3</dd></div>
+              <div class="flex flex-col justify-between pt-4 pl-3"><dt class="text-[13px] mute">Live film grades</dt><dd class="serif text-[26px] lg:text-[36px] mt-1 whitespace-nowrap">56</dd></div>
+            </dl>
           </div>
           <div class="md:col-span-7 flex flex-col gap-6">
-            <p class="text-[15px] leading-relaxed mute max-w-[54ch]">Professional color grading for the photos you shoot and the ones you already have. The AI editor tries 14 looks on each photo and suggests its top three, treating sky, skin and shadows separately. In the camera, 56 film and cinema grades run live in the viewfinder. You can also match the colors of any reference photo, or share a look as a short code.</p>
+            <p class="text-[15px] leading-relaxed mute max-w-[54ch]">Professional color grading for the photos you shoot and the ones you already have. The AI editor treats sky, skin and shadows separately, and in the camera, film and cinema grades run live in the viewfinder. You can also match the colors of any reference photo, or share a look as a short code.</p>
             <p class="note text-[15px] leading-relaxed pt-4 max-w-[54ch]"><span class="font-medium">How it’s built:</span> <span class="mute">the grading model is my own, trained in PyTorch and running on the phone with Core ML and Metal.</span> <a href="#research" class="link whitespace-nowrap">See the research</a></p>
             <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
               <a href="https://apps.apple.com/app/grade-studio/id6771443625" target="_blank" rel="noopener" class="btn"><svg class="w-4 h-4" aria-hidden="true"><use href="#i-apple"/></svg>Download on the App Store<span class="sr-only"> (Grade Studio, opens in a new tab)</span></a>
-              <span class="mono mute">Swift · Metal · Core ML · Core Image</span>
+              <span class="stack mono mute"><span>Swift</span><span>Metal</span><span>Core ML</span><span>Core Image</span></span>
             </div>
           </div>
         </div>
-        <div class="shots" tabindex="0" role="region" aria-label="Grade Studio screenshots">
+        <div class="shots" role="region" aria-label="Grade Studio screenshots">
           <div class="shot"><img src="assets/img/grade3.webp" alt="Grade Studio camera with a strip of live film grades" width="480" height="1040" loading="lazy"></div>
           <div class="shot"><img src="assets/img/grade1.webp" alt="Grade Studio: 50+ looks, one camera" width="480" height="1040" loading="lazy"></div>
           <div class="shot"><img src="assets/img/grade2.webp" alt="Grade Studio: every look, shot live" width="480" height="1040" loading="lazy"></div>
@@ -573,18 +609,23 @@
               <h3 class="serif text-[26px] sm:text-[36px]">Nura</h3>
             </div>
             <p class="text-[17px] font-medium mb-1">Smart Calorie Tracker</p>
-            <p class="text-[15px] mute">Nutrition, with AI logging and insights</p>
+            <p class="text-[15px] mute mb-8">Nutrition, with AI logging and insights</p>
+            <dl class="app-stats grid grid-cols-3 nums">
+              <div class="flex flex-col justify-between pt-4 pr-3"><dt class="text-[13px] mute">To log a meal</dt><dd class="serif text-[26px] lg:text-[36px] mt-1 whitespace-nowrap">&lt;5&nbsp;s</dd></div>
+              <div class="flex flex-col justify-between pt-4 px-3"><dt class="text-[13px] mute">Ways to log</dt><dd class="serif text-[26px] lg:text-[36px] mt-1 whitespace-nowrap">4</dd></div>
+              <div class="flex flex-col justify-between pt-4 pl-3"><dt class="text-[13px] mute">Account or cloud</dt><dd class="serif text-[26px] lg:text-[36px] mt-1 whitespace-nowrap">None</dd></div>
+            </dl>
           </div>
           <div class="md:col-span-7 flex flex-col gap-6">
-            <p class="text-[15px] leading-relaxed mute max-w-[54ch]">Log any meal in under five seconds: speak it, type it, snap a photo or scan a barcode, and AI works out the calories and macros. A personal AI coach turns your own log into weekly insights, and with no account and no cloud, your log stays on your phone.</p>
+            <p class="text-[15px] leading-relaxed mute max-w-[54ch]">Speak a meal, type it, snap a photo or scan a barcode, and AI works out the calories and macros. A personal AI coach turns your own log into weekly insights, and the log never leaves your phone.</p>
             <p class="note text-[15px] leading-relaxed pt-4 max-w-[54ch]"><span class="font-medium">How it’s built:</span> <span class="mute">rebuilt from React Native in native SwiftUI, with Whisper voice logging and OpenAI-powered insights.</span></p>
             <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
               <a href="https://apps.apple.com/app/nura-smart-calorie-tracker/id6770693757" target="_blank" rel="noopener" class="btn"><svg class="w-4 h-4" aria-hidden="true"><use href="#i-apple"/></svg>Download on the App Store<span class="sr-only"> (Nura, opens in a new tab)</span></a>
-              <span class="mono mute">Swift · SwiftUI · HealthKit · WidgetKit</span>
+              <span class="stack mono mute"><span>Swift</span><span>SwiftUI</span><span>HealthKit</span><span>WidgetKit</span></span>
             </div>
           </div>
         </div>
-        <div class="shots" tabindex="0" role="region" aria-label="Nura screenshots">
+        <div class="shots" role="region" aria-label="Nura screenshots">
           <div class="shot"><img src="assets/img/nura1.webp" alt="Nura Today screen with daily score" width="480" height="1043" loading="lazy"></div>
           <div class="shot"><img src="assets/img/nura2.webp" alt="Nura: speak, type, snap or scan a meal" width="480" height="1043" loading="lazy"></div>
           <div class="shot"><img src="assets/img/nura3.webp" alt="Nura voice logging" width="480" height="1043" loading="lazy"></div>
@@ -596,7 +637,7 @@
 </section>
 
 <!-- ==================== RESEARCH ==================== -->
-<section id="research" class="py-16 md:py-20">
+<section id="research" class="pt-16 md:pt-20">
   <div class="max-w-6xl mx-auto px-6">
     <header class="sec-head">
       <h2 class="serif">The research behind the apps</h2>
@@ -611,23 +652,23 @@
           <p class="text-[17px] font-medium mb-3">On-device AI color grading</p>
           <p class="text-[15px] leading-relaxed mute max-w-[54ch]">It grades a photo the way a colorist would, region by region: sky, people, skin and distance each get their own treatment. All of it runs on the phone, so photos never leave the device.</p>
         </div>
-        <dl class="grid grid-cols-2 rule nums">
-          <div class="py-4 pr-4 hair-b">
+        <dl class="stat-grid nums">
+          <div>
             <dt class="text-[15px] font-medium">Closer to a colorist’s edit</dt>
             <dd class="serif text-[26px] sm:text-[36px] my-1 whitespace-nowrap">28.6 dB</dd>
-            <dd class="text-[13px] leading-snug soft">vs 25.7 dB for a fixed preset</dd>
+            <dd class="text-[13px] leading-snug soft">vs 25.7 dB for a fixed preset; higher is closer</dd>
           </div>
-          <div class="py-4 pl-4 hair-b border-l" style="border-left-color: var(--line);">
+          <div>
             <dt class="text-[15px] font-medium">Better skies</dt>
             <dd class="serif text-[26px] sm:text-[36px] my-1 whitespace-nowrap">+5.8 dB</dd>
-            <dd class="text-[13px] leading-snug soft">vs one grade for the whole photo</dd>
+            <dd class="text-[13px] leading-snug soft">vs one grade for the whole photo; higher is better</dd>
           </div>
-          <div class="py-4 pr-4">
+          <div>
             <dt class="text-[15px] font-medium">More natural skin</dt>
             <dd class="serif text-[26px] sm:text-[36px] my-1 whitespace-nowrap">10.3° <span class="soft" aria-hidden="true">→</span><span class="sr-only"> down to </span> 5.5°</dd>
-            <dd class="text-[13px] leading-snug soft">skin hue error, checked across skin tones</dd>
+            <dd class="text-[13px] leading-snug soft">skin hue error across skin tones; lower is better</dd>
           </div>
-          <div class="py-4 pl-4 border-l" style="border-left-color: var(--line);">
+          <div>
             <dt class="text-[15px] font-medium">Small enough for a phone</dt>
             <dd class="serif text-[26px] sm:text-[36px] my-1 whitespace-nowrap">18&nbsp;MB</dd>
             <dd class="text-[13px] leading-snug soft">runs on the device, no server</dd>
@@ -647,7 +688,7 @@
         </details>
         <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
           <a href="https://github.com/LivDevGit/GradeStudio" target="_blank" rel="noopener" class="btn"><svg class="w-4 h-4" aria-hidden="true"><use href="#i-github"/></svg>Code on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
-          <span class="mono mute">Python · PyTorch · Core ML · Metal</span>
+          <span class="stack mono mute"><span>Python</span><span>PyTorch</span><span>Core ML</span><span>Metal</span></span>
         </div>
       </div>
 
@@ -660,33 +701,30 @@
           <div class="divider" aria-hidden="true"></div>
           <input type="range" min="0" max="100" value="50" id="compareRange" aria-label="Compare the original with the AI grade" aria-valuetext="Half original, half Teal Orange">
         </div>
-        <div class="flex flex-wrap justify-center gap-2" role="group" aria-label="AI editor's top three looks">
-          <button type="button" class="pick" aria-pressed="true" data-src="assets/img/lake-1.webp" data-name="Teal Orange" data-tag="AI pick 1">1 · Teal Orange</button>
-          <button type="button" class="pick" aria-pressed="false" data-src="assets/img/lake-2.webp" data-name="Matte Pastel" data-tag="AI pick 2">2 · Matte Pastel</button>
-          <button type="button" class="pick" aria-pressed="false" data-src="assets/img/lake-3.webp" data-name="Golden Hour" data-tag="AI pick 3">3 · Golden Hour</button>
+        <div class="grid grid-cols-3 gap-2" role="group" aria-label="AI editor's top three looks">
+          <button type="button" class="pick" aria-pressed="true" data-src="assets/img/lake-1.webp" data-name="Teal Orange" data-tag="AI pick 1">Teal Orange</button>
+          <button type="button" class="pick" aria-pressed="false" data-src="assets/img/lake-2.webp" data-name="Matte Pastel" data-tag="AI pick 2">Matte Pastel</button>
+          <button type="button" class="pick" aria-pressed="false" data-src="assets/img/lake-3.webp" data-name="Golden Hour" data-tag="AI pick 3">Golden Hour</button>
         </div>
-        <figcaption class="text-[13px] text-center mute">The editor’s top three looks for a photo it never saw in training. Drag across the photo to compare. Photo from <a href="https://github.com/LivDevGit/GradeStudio/blob/main/docs/images/CREDITS.md" target="_blank" rel="noopener" class="link">Unsplash<span class="sr-only"> credits (opens in a new tab)</span></a>.</figcaption>
+        <figcaption class="text-[13px] text-center mute">The editor’s top three looks for a photo it never saw in training. Drag across the photo to compare. Photo from <a href="https://github.com/LivDevGit/GradeStudio/blob/main/docs/images/CREDITS.md" target="_blank" rel="noopener" class="link">Unsplash ↗<span class="sr-only"> credits (opens in a new tab)</span></a>.</figcaption>
       </figure>
     </article>
 
-    <!-- Before the apps -->
-    <article id="thesis" class="rule pt-6 grid md:grid-cols-12 gap-3 md:gap-6">
-      <div class="md:col-span-3">
-        <h3 class="serif text-[26px]">Before the apps</h3>
-        <p class="text-[15px] soft mt-1">Bachelor’s thesis, 2025</p>
-      </div>
+    <!-- Earlier: bachelor's thesis -->
+    <article id="thesis" class="rule pt-6 grid md:grid-cols-12 gap-2 md:gap-6">
+      <div class="md:col-span-3 mono soft pt-1.5">Bachelor’s thesis · 2025</div>
       <div class="md:col-span-9">
-        <h4 class="serif text-[26px] mb-1">Autonomous Vehicle Simulation</h4>
+        <h3 class="serif text-[26px] mb-1">Autonomous Vehicle Simulation</h3>
         <p class="text-[15px] font-medium mb-3">Lane assist and adaptive cruise control</p>
         <p class="text-[15px] leading-relaxed mute max-w-[54ch] mb-4">A vehicle model and 3D driving simulation in Simulink. I built the lane assist from scratch, as nested PID controllers with no predefined blocks: it keeps the car within 1.1&nbsp;cm of the lane center on average and stays stable up to 326&nbsp;km/h. The adaptive cruise control brakes ahead of time from stopping distance and holds the gap to within about 1% at 10 and 15&nbsp;m/s.</p>
-        <div class="tags"><span>MATLAB</span><span>Simulink</span><span>PID control</span><span>Vehicle dynamics</span></div>
+        <span class="stack mono mute"><span>MATLAB</span><span>Simulink</span><span>PID control</span><span>Vehicle dynamics</span></span>
       </div>
     </article>
   </div>
 </section>
 
 <!-- ==================== EXPERIENCE ==================== -->
-<section id="experience" class="py-16 md:py-20">
+<section id="experience" class="pt-16 md:pt-20">
   <div class="max-w-6xl mx-auto px-6">
     <header class="sec-head compact">
       <h2 class="serif">Experience</h2>
@@ -700,9 +738,9 @@
           <h3 class="serif text-[26px] mb-1">Independent Mobile App Developer</h3>
           <p class="text-[15px] font-medium mb-4 soft">Self-employed · Apple Developer Program and Google Play Console</p>
           <ul class="bullets text-[15px] leading-relaxed space-y-2 mute max-w-[54ch]">
-            <li>Six apps live on the App Store since May 2026: Elyr, Grade Studio, Nura, Verve, Forma and Echoes.</li>
-            <li>Each one designed, built and shipped solo, in Swift and SwiftUI with WidgetKit, Live Activities and RevenueCat.</li>
-            <li>On-device ML in Grade Studio with Core ML; AI logging and insights in Nura with Whisper and the OpenAI API.</li>
+            <li>Six apps on the App Store, from idea and design to release (<a href="#apps" class="link">see Shipped apps</a>).</li>
+            <li>Native Swift and SwiftUI, with WidgetKit, Live Activities and RevenueCat for in-app purchases.</li>
+            <li>On-device ML and LLM features in production (<a href="#research" class="link">see Research</a>).</li>
           </ul>
         </div>
       </article>
@@ -713,7 +751,6 @@
           <p class="text-[15px] font-medium mb-4 soft">Multiple institutions · Iași, Romania</p>
           <ul class="bullets text-[15px] leading-relaxed space-y-2 mute max-w-[54ch]">
             <li>Taught computer science fundamentals and algorithmic thinking.</li>
-            <li>Explained complex technical ideas to students of different ages.</li>
           </ul>
         </div>
       </article>
@@ -767,7 +804,6 @@
         <div class="hair-b grid sm:grid-cols-12 gap-1 sm:gap-6 py-3"><dt class="sm:col-span-3 text-[15px] font-medium">AI &amp; ML</dt><dd class="sm:col-span-9 tags"><span>PyTorch</span><span>Core ML</span><span>Metal</span><span>Computer vision</span><span>OpenAI API</span><span>Whisper</span></dd></div>
         <div class="hair-b grid sm:grid-cols-12 gap-1 sm:gap-6 py-3"><dt class="sm:col-span-3 text-[15px] font-medium">Control</dt><dd class="sm:col-span-9 tags"><span>MATLAB/Simulink</span><span>PID</span><span>ADAS</span><span>Vehicle dynamics</span></dd></div>
         <div class="grid sm:grid-cols-12 gap-1 sm:gap-6 py-3"><dt class="sm:col-span-3 text-[15px] font-medium">Web</dt><dd class="sm:col-span-9 tags"><span>TypeScript</span><span>React</span><span>Next.js</span><span>Node.js</span><span>MongoDB</span></dd></div>
-        <p class="pt-4"><a href="https://www.linkedin.com/in/liviu-andrei-iorga-panaite-36214b2b6" target="_blank" rel="noopener" class="link text-[15px]">Full history on LinkedIn ↗<span class="sr-only"> (opens in a new tab)</span></a></p>
       </dl>
     </div>
   </div>
@@ -778,7 +814,7 @@
   <div class="max-w-6xl mx-auto px-6">
     <header class="sec-head">
       <h2 class="serif">Let’s talk</h2>
-      <p>Open to full-time mobile and AI roles, and to freelance work: iOS apps built from scratch, or AI added to the product you already have.</p>
+      <p>An iOS app built from scratch, AI added to the product you already have, or a full-time engineer on your mobile or AI team.</p>
     </header>
 
     <div class="grid md:grid-cols-12 gap-12 md:gap-10">
@@ -798,12 +834,12 @@
             <div class="field">
               <label for="f-email">Email</label>
               <input id="f-email" required name="email" type="email" autocomplete="email" spellcheck="false" aria-describedby="f-email-err">
-              <p id="f-email-err" class="err" hidden><svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><use href="#i-alert"/></svg>Enter an email address, like name@example.com.</p>
+              <p id="f-email-err" class="err" hidden><svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><use href="#i-alert"/></svg><span class="msg">Enter your email address.</span></p>
             </div>
           </div>
           <fieldset class="field">
             <legend>What’s it about? <span class="font-normal soft">(optional)</span></legend>
-            <div class="flex flex-wrap gap-2">
+            <div class="grid grid-cols-2 gap-2">
               <label class="chip"><input type="radio" name="subject" value="Portfolio: full-time role"><span>A full-time role</span></label>
               <label class="chip"><input type="radio" name="subject" value="Portfolio: freelance project"><span>A freelance project</span></label>
               <label class="chip"><input type="radio" name="subject" value="Portfolio: something else"><span>Something else</span></label>
@@ -818,7 +854,7 @@
           <button type="submit" id="submitBtn" class="btn w-full justify-center" style="padding: 15px;">
             <span id="submitText">Send message</span>
           </button>
-          <div id="formStatus" class="text-[15px] text-center hidden" role="status" aria-live="polite"></div>
+          <div id="formStatus" class="text-[15px] text-center" role="status" aria-live="polite"></div>
         </form>
       </div>
 
@@ -827,7 +863,7 @@
         <dl class="rule">
           <div class="hair-b py-5">
             <dt class="label mb-1">How it starts</dt>
-            <dd class="text-[17px] leading-relaxed">Send a message here, or email <a href="mailto:contact.liviuiorga@gmail.com" class="link">contact.liviuiorga@gmail.com</a>. I reply within 24 hours, and the first conversation is free and useful either way.</dd>
+            <dd class="text-[17px] leading-relaxed">Send a message here, or email <a href="mailto:contact.liviuiorga@gmail.com" class="link">contact.liviuiorga@gmail.com</a>. I reply within 24 hours. For freelance projects, the first call is free.</dd>
           </div>
           <div class="hair-b py-5">
             <dt class="label mb-2">Good fit for</dt>
@@ -841,7 +877,7 @@
             </dd>
           </div>
           <div class="py-5">
-            <dt class="label mb-2">Also</dt>
+            <dt class="label mb-2">Elsewhere</dt>
             <dd class="flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
               <a href="tel:+40775103379" class="link">+40 775 103 379</a>
               <a href="https://github.com/LivDevGit" target="_blank" rel="noopener" class="link">GitHub ↗<span class="sr-only"> (opens in a new tab)</span></a>
@@ -918,10 +954,25 @@
       const v = Number(range.value);
       range.setAttribute('aria-valuetext', (100 - v) + '% ' + name + ', ' + v + '% original');
     };
-    range.addEventListener('input', () => {
+    const set = (v) => {
+      range.value = Math.round(Math.max(0, Math.min(100, v)));
       box.style.setProperty('--pos', range.value + '%');
       describe();
+    };
+    range.addEventListener('input', () => set(Number(range.value)));
+    // Drag anywhere on the photo, with mouse, pen or finger
+    const fromPointer = (e) => {
+      const r = box.getBoundingClientRect();
+      set((e.clientX - r.left) / r.width * 100);
+    };
+    let dragging = false;
+    box.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      try { box.setPointerCapture(e.pointerId); } catch (_) {}
+      fromPointer(e);
     });
+    box.addEventListener('pointermove', (e) => { if (dragging) fromPointer(e); });
+    ['pointerup', 'pointercancel'].forEach(t => box.addEventListener(t, () => { dragging = false; }));
     picks.forEach(btn => btn.addEventListener('click', () => {
       picks.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
       after.src = btn.dataset.src;
@@ -931,6 +982,18 @@
       describe();
     }));
     describe();
+  })();
+
+  // Screenshot strips take keyboard focus only when they actually scroll
+  (function() {
+    const strips = document.querySelectorAll('.shots');
+    const update = () => strips.forEach(el => {
+      if (el.scrollWidth > el.clientWidth + 1) el.setAttribute('tabindex', '0');
+      else el.removeAttribute('tabindex');
+    });
+    update();
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
   })();
 
   // Contact form: inline validation, then Web3Forms
@@ -943,19 +1006,29 @@
     const fields = ['f-name', 'f-email', 'f-message'].map(id => document.getElementById(id));
 
     const check = (input) => {
-      const ok = input.checkValidity() && input.value.trim() !== '';
+      const empty = input.value.trim() === '';
+      const ok = input.checkValidity() && !empty;
       input.setAttribute('aria-invalid', String(!ok));
-      document.getElementById(input.id + '-err').hidden = ok;
+      const err = document.getElementById(input.id + '-err');
+      err.hidden = ok;
+      if (input.type === 'email') {
+        err.querySelector('.msg').textContent = empty
+          ? 'Enter your email address.'
+          : 'Check the email address; it should look like name@example.com.';
+      }
       return ok;
     };
     fields.forEach(input => input.addEventListener('blur', () => {
       if (input.getAttribute('aria-invalid') === 'true' || input.value) check(input);
     }));
 
+    // The live region stays rendered; clearing it first makes each new message announce
     const show = (color, html) => {
-      status.style.color = color;
-      status.innerHTML = html;
-      status.classList.remove('hidden');
+      status.textContent = '';
+      setTimeout(() => {
+        status.style.color = color;
+        status.innerHTML = html;
+      }, 50);
     };
 
     form.addEventListener('submit', async (e) => {
@@ -965,26 +1038,34 @@
 
       btn.disabled = true;
       btnText.textContent = 'Sending…';
-      status.classList.add('hidden');
+      status.textContent = '';
 
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
       try {
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           body: new FormData(form),
+          signal: controller.signal,
         });
         const data = await res.json();
         if (!data.success) throw new Error('server');
         const to = form.querySelector('#f-email').value;
-        show('var(--ok)', 'Sent. I’ll reply to <strong></strong> within 24 hours.');
-        status.querySelector('strong').textContent = to;
+        status.textContent = '';
+        setTimeout(() => {
+          status.style.color = 'var(--ok)';
+          status.textContent = 'Sent. I’ll reply to ' + to + ' within 24 hours.';
+        }, 50);
         form.reset();
         fields.forEach(input => input.removeAttribute('aria-invalid'));
       } catch (err) {
         const offline = !navigator.onLine || err.name === 'TypeError';
-        show('var(--accent-ink)', offline
-          ? 'Error: not sent, you seem to be offline. Your message is still here; try again when you’re connected, or email ' + EMAIL + '.'
-          : 'Error: not sent, the form service didn’t accept it. Your message is still here; try again, or email ' + EMAIL + '.');
+        const why = err.name === 'AbortError' ? 'the form service didn’t respond'
+          : offline ? 'you seem to be offline'
+          : 'the form service didn’t accept it';
+        show('var(--accent-ink)', 'Error: not sent, ' + why + '. Your message is still here; try again, or email ' + EMAIL + '.');
       } finally {
+        clearTimeout(timer);
         btn.disabled = false;
         btnText.textContent = 'Send message';
       }

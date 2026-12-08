@@ -13,6 +13,7 @@ colors:
   vermilion: "#d6431f"
   vermilion-ink: "#b3361a"
   ok: "#2f6b45"
+  white: "#ffffff"
   elyr-text: "#a9a398"
   grade: "#d7e3e0"
   grade-ink: "#1f5f6e"
@@ -30,6 +31,12 @@ typography:
     fontWeight: 400
     lineHeight: 1.08
     letterSpacing: "-0.02em"
+  title-sm:
+    fontFamily: "Fraunces, Georgia, 'Times New Roman', serif"
+    fontSize: "20px"
+    fontWeight: 400
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
   title:
     fontFamily: "Fraunces, Georgia, 'Times New Roman', serif"
     fontSize: "26px"
@@ -64,8 +71,10 @@ typography:
     letterSpacing: "0.02em"
     fontFeature: "tnum"
 rounded:
+  focus: "2px"
   sm: "6px"
   md: "10px"
+  device: "24px"
   icon: "22%"
 spacing:
   xs: "8px"
@@ -85,7 +94,7 @@ components:
     height: "44px"
   button-primary-hover:
     backgroundColor: "{colors.vermilion-ink}"
-    textColor: "#ffffff"
+    textColor: "{colors.white}"
   button-on-dark:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
@@ -166,6 +175,7 @@ A warm-neutral paper-and-ink palette with a single signal colour; all other colo
 - **Hairline** (`line`): decorative dividers between rows and items. Never a control border.
 - **Control Line** (`line-strong`): borders of inputs and chips, tag separators (3.7:1 on deep paper).
 - **Sent Green** (`ok`): the form's success message only.
+- **White** (`white`): text on vermilion-ink hovers, the comparison tags and the slider's divider and handle. Never a surface.
 
 ### App tones
 - **Elyr Ink panel** (`ink` field, `elyr-text` for secondary text): the dark panel for Elyr, taken from its black icon.
@@ -188,7 +198,8 @@ A warm-neutral paper-and-ink palette with a single signal colour; all other colo
 ### Hierarchy
 - **Display** (400, clamp 40–64px, 1.02): the hero sentence only, one per page.
 - **Headline** (400, clamp 36–56px, 1.08): section headings (h2). A compact section may use a fixed 36px.
-- **Title** (400, 26px, or 36px from 640px up): app names, role titles, research headings, the large numbers in stat lists.
+- **Title** (400, 26px, or 36px from 640px up): app names, role titles, research headings, the large numbers in stat lists (stat numbers stay at 26px until 1024px).
+- **Title small** (400, 20px, 1.2): the serif name in the nav, app names on the hero shelf, degree and certificate names.
 - **Lead** (400, 20px, 1.625): the hero's supporting sentence.
 - **Body** (400, 17px, 1.625): section ledes, contact copy, form inputs.
 - **Body small** (400, 15px, 1.625): panel descriptions, list items, buttons, nav links, tags. Measure capped at 54ch (about 75 characters in Geist).
@@ -196,17 +207,17 @@ A warm-neutral paper-and-ink palette with a single signal colour; all other colo
 - **Data** (400, 12px, 0.02em, tabular figures): dates, tech stacks, measurements. Nothing else is set in mono.
 
 ### Named Rules
-**The Seven Steps Rule.** Every size comes from the scale: 12 · 13 · 15 · 17 · 20 · 26 · 36, plus the two clamped display and headline sizes. A new size needs a new role.
+**The Seven Steps Rule.** Every size comes from the scale: 12 · 13 · 15 · 17 · 20 · 26 · 36, plus the two clamped display and headline sizes. A new size needs a new role. Tech stacks are mono and skill lists are body-small sans; both separate items with wide gaps (1.25em), never separator glyphs, and items never break inside.
 
 **The No Kicker Rule.** No small label, number or eyebrow above a heading. The heading carries its own weight.
 
 ## Layout
 
-A single centred column of 1152px with 24px side gutters. Sections are separated by 64px (80px from 768px up) and each opens with a 1px ink rule, then a 7/5 split: heading on the left, a short lede on the right, aligned to the bottom. Sections that need no lede use a compact header.
+A single centred column of 1152px with 24px side gutters. Sections are separated by 64px (80px from 768px up), set as top padding only so gaps never stack, and each opens with a 1px ink rule, then a 7/5 split: heading on the left, a short lede on the right, aligned to the bottom. Sections that need no lede use a compact header.
 
 Inside sections the grid is 12 columns. Row lists (experience, skills, earlier work) put a soft-ink meta column of 3 against 9 columns of content, divided by hairlines. App panels split 5/7: identity and evidence on the left, description and actions on the right, with the screenshot row full-width underneath.
 
-On phones everything stacks to one column. The portrait becomes a 64px round avatar above the heading. Screenshot rows become horizontal, snap-scrolling strips. The contact form comes before the contact details. Breakpoints follow Tailwind's defaults (640, 768, 1024px).
+The hero shelf stays stacked until 1024px, and screenshot rows centre only when they fit (`justify-content: safe center`). On phones everything stacks to one column. The portrait becomes a 64px round avatar above the heading. Screenshot rows become horizontal, snap-scrolling strips. The contact form comes before the contact details. Breakpoints follow Tailwind's defaults (640, 768, 1024px).
 
 **The Proof Above the Fold Rule.** At 1440×900 the first screen shows the hero sentence and the three-app shelf with one real fact per app.
 
@@ -218,7 +229,7 @@ The system is flat. Page elements have no shadows; depth comes from tonal panels
 
 ## Shapes
 
-Quiet and exact. Controls (buttons, inputs, chips, look selectors) use a 6px radius; panels and the form block use 10px. App icons use the iOS-style 22% radius. Screenshots are rounded only at the top (24px), because the panel's bottom edge cuts them off, as if the phone continues below. Dividers are straight 1px lines; there are no pills, no blobs and no one-sided accent bars.
+Quiet and exact. Controls (buttons, inputs, chips, look selectors, comparison tags) use a 6px radius; panels and the form block use 10px; focus rings round to 2px. App icons use the iOS-style 22% radius. Screenshots are rounded only at the top (24px), because the panel's bottom edge cuts them off, as if the phone continues below. Dividers are straight 1px lines; there are no pills, no blobs and no one-sided accent bars.
 
 ## Components
 
@@ -227,6 +238,7 @@ Quiet and exact. Controls (buttons, inputs, chips, look selectors) use a 6px rad
 - **Primary:** ink fill, paper text, 15px medium, 12px × 22px padding, optional 16px leading icon (Apple or GitHub glyph).
 - **Hover / Focus:** fill shifts to vermilion ink in 0.2s; focus shows a 2px vermilion outline offset 3px.
 - **On app panels:** the Elyr panel inverts it (paper fill, ink text); the Grade Studio panel uses Grade Teal.
+- **Skip link:** an ink button pinned top-left that appears only on keyboard focus.
 - **Text link:** medium weight, 1px underline in the control-line colour, offset 4px; on hover the underline turns vermilion and the text vermilion ink. Links that open a new tab show ↗ and carry screen-reader text saying so.
 
 ### Chips (option choice)
@@ -234,7 +246,7 @@ Quiet and exact. Controls (buttons, inputs, chips, look selectors) use a 6px rad
 - **State:** selected chips fill with ink and paper text. Always offer an escape option ("Not sure yet") when the choice is optional.
 
 ### Cards / Containers
-- **App panel:** 10px radius, the app's own tone as the field, 48px padding on desktop (32px on phones), screenshots bleeding off the bottom.
+- **App panel:** 10px radius, the app's own tone as the field, 48px padding on desktop (32px on phones), a three-stat evidence row in the left column, screenshots bleeding off the bottom.
 - **Inset panel:** deep paper, 10px radius, 40px padding (24px on phones). Used for the contact form and the comparison figure (in Grade Mist).
 - **Shadow strategy:** none (see Elevation & Depth).
 
@@ -251,7 +263,7 @@ Quiet and exact. Controls (buttons, inputs, chips, look selectors) use a 6px rad
 Three equal cells under a single ink rule, divided by hairlines: app icon, serif name, one real fact in 13px muted ink, and "App Store ↗" on the right. Each cell links straight to the App Store. On phones the cells stack.
 
 ### Before/After Compare (signature)
-A portrait photo with the original underneath and the graded version clipped from a draggable divider: a 2px white line with a 28px white handle. Above it, small ink tags name each side; below it, teal look selectors switch the graded image. The slider reports its position in words for screen readers.
+A portrait photo with the original underneath and the graded version clipped from a draggable divider: a 2px white line with a 28px white handle. Dragging works anywhere on the photo with mouse, pen or finger; a hidden range input carries keyboard and screen-reader control and reports the split in words. Above it, small ink tags name each side; below it, three equal teal look selectors switch the graded image.
 
 ## Do's and Don'ts
 
