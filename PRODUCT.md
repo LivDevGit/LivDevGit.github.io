@@ -30,7 +30,7 @@ One engineer with four edges that rarely come together, all of which the site mu
 
 ## Operating Context
 
-- A static single page (`index.html`, with Tailwind compiled to `assets/site.css`) hosted on GitHub Pages at LivDevGit.github.io. Sections: Hero (with an App Store shelf), Apps, ML, About, Experience, Contact.
+- A static single page (`index.html`, with Tailwind compiled to `assets/site.css`) hosted on GitHub Pages at LivDevGit.github.io. Sections: Hero (with an App Store shelf), Apps, Research, Experience, Contact. The CV is deliberately not published on the site (it carries private contact details); LinkedIn stands in for it.
 - Visitors arrive from CVs, LinkedIn and App Store links, on desktop and phones.
 - `src/` holds an older React (Figma export) version of the site that is not deployed; it mirrors the Apps data.
 
@@ -38,7 +38,7 @@ One engineer with four edges that rarely come together, all of which the site mu
 
 - **Stack claim: Swift first, React Native too.** The featured apps (Elyr, Grade Studio, Nura) are native Swift/SwiftUI; Nura was migrated from React Native. React Native and Expo stay on the site as real, current experience for cross-platform work.
 - **App order is fixed:** Elyr first, Grade Studio second, Nura third.
-- The site says **6+ apps shipped**; only these three are featured.
+- **Six apps are live on the App Store** (developer page id1896557716, first release May 20, 2026): Elyr, Grade Studio, Nura, Verve, Forma and Echoes. Only the first three are featured.
 
 ## Brand Commitments
 
