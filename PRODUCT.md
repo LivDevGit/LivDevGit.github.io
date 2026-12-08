@@ -30,7 +30,7 @@ One engineer with four edges that rarely come together, all of which the site mu
 
 ## Operating Context
 
-- A static single page (`index.html`, Tailwind CDN) hosted on GitHub Pages at LivDevGit.github.io. Sections: Hero, About, Hire, Apps, Projects, Experience, Contact.
+- A static single page (`index.html`, with Tailwind compiled to `assets/site.css`) hosted on GitHub Pages at LivDevGit.github.io. Sections: Hero (with an App Store shelf), Apps, ML, About, Experience, Contact.
 - Visitors arrive from CVs, LinkedIn and App Store links, on desktop and phones.
 - `src/` holds an older React (Figma export) version of the site that is not deployed; it mirrors the Apps data.
 
