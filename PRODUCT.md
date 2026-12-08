@@ -42,7 +42,7 @@ One engineer with four edges that rarely come together, all of which the site mu
 
 ## Brand Commitments
 
-- Name: Liviu Iorga. The site's logo mark is `src/imports/IMG_0102.JPG`, and the portrait is `src/imports/pozacv.JPG`.
+- Name: Liviu Iorga. The site's logo mark is `src/imports/IMG_0102.JPG`, and the portrait is a working photo, `src/imports/IMG_3041.jpg` (cropped to `assets/img/portrait.webp` and `assets/img/avatar.webp`). The formal suit portrait `src/imports/pozacv.JPG` is no longer used on the site.
 - App names and icons are used exactly as they appear on the App Store.
 
 ## Evidence on Hand
