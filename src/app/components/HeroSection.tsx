@@ -105,8 +105,8 @@ export function HeroSection() {
             transition={{ delay: 0.8 }}
             className="text-gray-300 text-xl max-w-2xl mx-auto leading-relaxed"
           >
-            I build smart mobile apps powered by AI — from calorie trackers to retro cameras.
-            Automation engineer by diploma, machine learning master's student, and CS teacher by day.
+            I build smart mobile apps powered by AI — from home screen widgets to calorie trackers.
+            Automation engineer by diploma, machine learning master's student, and former CS teacher.
           </motion.p>
 
           <motion.div
@@ -158,11 +158,11 @@ export function HeroSection() {
             transition={{ delay: 1.6, duration: 0.7 }}
             className="pt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-gray-500 text-xs uppercase tracking-widest font-mono"
           >
-            <span className="flex items-center gap-2"><span className="text-emerald-400">◆</span> 4 apps on the App Store</span>
+            <span className="flex items-center gap-2"><span className="text-emerald-400">◆</span> 6+ apps shipped</span>
             <span className="hidden sm:inline text-white/10">|</span>
             <span className="flex items-center gap-2"><span className="text-teal-400">◆</span> MSc in ML, Robotics & Control</span>
             <span className="hidden sm:inline text-white/10">|</span>
-            <span className="flex items-center gap-2"><span className="text-violet-400">◆</span> React Native · TypeScript · AI</span>
+            <span className="flex items-center gap-2"><span className="text-violet-400">◆</span> Swift · React Native · AI</span>
           </motion.div>
         </motion.div>
       </div>

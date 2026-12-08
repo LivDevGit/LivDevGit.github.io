@@ -14,7 +14,6 @@ import nura4 from '../../imports/nura4.jpg'
 import elyr1 from '../../imports/elyr1.png'
 import elyr2 from '../../imports/elyr2.png'
 import elyr3 from '../../imports/elyr3.png'
-import elyr4 from '../../imports/elyr4.png'
 
 const AppleIcon = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 shrink-0">
@@ -29,7 +28,7 @@ type PhoneImg = { src: string; alt: string }
 const PHONE_H = 400
 const PHONE_W = Math.round(PHONE_H * (9 / 19.5)) // ≈185
 
-function PhoneRow({ phones, bg }: { phones: [PhoneImg, PhoneImg, PhoneImg, PhoneImg]; bg: string }) {
+function PhoneRow({ phones, bg }: { phones: PhoneImg[]; bg: string }) {
   return (
     <div
       className="flex items-end gap-2 p-4 rounded-2xl shrink-0"
@@ -90,7 +89,7 @@ interface AppCardProps {
   description: string
   tags: string[]
   appStoreUrl: string
-  phones: [PhoneImg, PhoneImg, PhoneImg, PhoneImg]
+  phones: PhoneImg[]
   phoneBg: string
   accent: AccentColor
   index: number
@@ -158,7 +157,6 @@ const apps: Omit<AppCardProps, 'index'>[] = [
       { src: elyr1, alt: 'Elyr clock widget on the Lock Screen' },
       { src: elyr2, alt: 'Elyr widgets on a Home Screen' },
       { src: elyr3, alt: 'Elyr widgets in a dark style' },
-      { src: elyr4, alt: 'Elyr widgets in the Slate style' },
     ],
     phoneBg: '#efe2c9',
     accent: 'amber',
