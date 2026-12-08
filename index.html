@@ -186,6 +186,9 @@
   .pill-purple { background: rgba(175,82,222,0.08); color: #af52de; }
   .pill-orange { background: rgba(255,149,0,0.10);  color: #b76a00; }
   .pill-pink   { background: rgba(255,45,85,0.08);  color: #d70036; }
+  .pill-teal   { background: rgba(31,111,134,0.09); color: #1f6f86; }
+  .pill-green  { background: rgba(21,128,61,0.09);  color: #15803d; }
+  .pill-ink    { background: rgba(29,29,31,0.06);   color: #1d1d1f; }
 
   /* Divider */
   .divider {
@@ -217,6 +220,9 @@
   .phone-bg-purple  { background: linear-gradient(160deg, #f4e8fe 0%, #f5f5f7 100%); }
   .phone-bg-orange  { background: linear-gradient(160deg, #fef1e0 0%, #f5f5f7 100%); }
   .phone-bg-pink    { background: linear-gradient(160deg, #fee8ee 0%, #f5f5f7 100%); }
+  .phone-bg-teal    { background: linear-gradient(160deg, #dcebef 0%, #f5f5f7 100%); }
+  .phone-bg-green   { background: linear-gradient(160deg, #dcf3e4 0%, #f5f5f7 100%); }
+  .phone-bg-sand    { background: linear-gradient(160deg, #f3e6d0 0%, #f5f5f7 100%); }
 
   /* Smooth pulse for "available" dot */
   @keyframes softPulse {
@@ -262,6 +268,8 @@
       <button onclick="scrollToId('about')" class="text-[13px] font-normal apple-ease" style="color: var(--ink); transition: color 0.2s;" onmouseover="this.style.color='var(--ink-mute)'" onmouseout="this.style.color='var(--ink)'">About</button>
       <button onclick="scrollToId('hire')" class="text-[13px] font-normal apple-ease" style="color: var(--ink);" onmouseover="this.style.color='var(--ink-mute)'" onmouseout="this.style.color='var(--ink)'">Hire</button>
       <button onclick="scrollToId('apps')" class="text-[13px] font-normal apple-ease" style="color: var(--ink);" onmouseover="this.style.color='var(--ink-mute)'" onmouseout="this.style.color='var(--ink)'">Apps</button>
+      <button onclick="scrollToId('projects')" class="text-[13px] font-normal apple-ease" style="color: var(--ink);" onmouseover="this.style.color='var(--ink-mute)'" onmouseout="this.style.color='var(--ink)'">Projects</button>
+      <button onclick="scrollToId('experience')" class="text-[13px] font-normal apple-ease" style="color: var(--ink);" onmouseover="this.style.color='var(--ink-mute)'" onmouseout="this.style.color='var(--ink)'">Experience</button>
       <button onclick="scrollToId('contact')" class="text-[13px] font-normal apple-ease" style="color: var(--ink);" onmouseover="this.style.color='var(--ink-mute)'" onmouseout="this.style.color='var(--ink)'">Contact</button>
     </div>
     <button onclick="scrollToId('contact')" class="hidden md:inline-flex btn-primary" style="padding: 6px 14px; font-size: 13px;">Get in touch</button>
@@ -273,6 +281,8 @@
     <button onclick="scrollToId('about')" class="block w-full text-left py-2 text-sm">About</button>
     <button onclick="scrollToId('hire')" class="block w-full text-left py-2 text-sm">Hire</button>
     <button onclick="scrollToId('apps')" class="block w-full text-left py-2 text-sm">Apps</button>
+    <button onclick="scrollToId('projects')" class="block w-full text-left py-2 text-sm">Projects</button>
+    <button onclick="scrollToId('experience')" class="block w-full text-left py-2 text-sm">Experience</button>
     <button onclick="scrollToId('contact')" class="block w-full text-left py-2 text-sm">Contact</button>
   </div>
 </nav>
@@ -304,8 +314,8 @@
     </h2>
 
     <p class="reveal text-[19px] md:text-[21px] leading-relaxed max-w-2xl mx-auto mb-10" style="color: var(--ink-mute); font-weight: 400;">
-      I build smart mobile apps powered by AI — from calorie trackers to retro cameras.
-      Four apps live on the App Store.
+      I build smart mobile apps powered by AI — from home screen widgets to calorie trackers.
+      6+ apps shipped to the App Store.
     </p>
 
     <div class="reveal flex flex-wrap items-center justify-center gap-3">
@@ -316,8 +326,8 @@
     <!-- Marquee-style stat strip -->
     <div class="reveal mt-16 flex flex-wrap items-center justify-center gap-x-10 gap-y-3">
       <div class="flex items-center gap-2">
-        <span class="text-[15px] font-semibold" style="color: var(--ink);">4</span>
-        <span class="text-[13px]" style="color: var(--ink-soft);">apps on the App Store</span>
+        <span class="text-[15px] font-semibold" style="color: var(--ink);">6+</span>
+        <span class="text-[13px]" style="color: var(--ink-soft);">apps shipped</span>
       </div>
       <span class="hidden md:inline w-px h-4" style="background: var(--line);"></span>
       <div class="flex items-center gap-2">
@@ -326,7 +336,7 @@
       </div>
       <span class="hidden md:inline w-px h-4" style="background: var(--line);"></span>
       <div class="flex items-center gap-2">
-        <span class="text-[15px] font-semibold" style="color: var(--ink);">1+ yr</span>
+        <span class="text-[15px] font-semibold" style="color: var(--ink);">1 yr</span>
         <span class="text-[13px]" style="color: var(--ink-soft);">Teaching computer science</span>
       </div>
     </div>
@@ -363,7 +373,7 @@
             </div>
             <div>
               <div class="text-[11px] font-medium uppercase tracking-wider" style="color: var(--ink-soft);">Live</div>
-              <div class="text-[15px] font-semibold" style="color: var(--ink);">4 Apps</div>
+              <div class="text-[15px] font-semibold" style="color: var(--ink);">6+ Apps</div>
             </div>
           </div>
 
@@ -381,10 +391,10 @@
       <!-- Bio -->
       <div class="reveal lg:col-span-3 space-y-6">
         <p class="text-[19px] md:text-[21px] leading-relaxed" style="color: var(--ink);">
-          I'm a software engineer with a background in <span class="font-semibold">automation and control systems</span>, currently pursuing a master's in <span class="font-semibold">Machine Learning, Robotics & Control</span>.
+          I'm a software engineer with a BEng in <span class="font-semibold">Automatic Control &amp; Applied Informatics</span>, now doing a master's in <span class="font-semibold">Machine Learning, Robotics &amp; Control</span> at the Technical University "Gheorghe Asachi" of Iași.
         </p>
         <p class="text-[17px] md:text-[19px] leading-relaxed" style="color: var(--ink-mute);">
-          I don't just study AI — I ship it. By day I teach computer science. By night I build with React Native, TypeScript, Firebase, and RevenueCat. Engineering rigor, a designer's eye, and a teacher's clarity — a rare mix that turns product ideas into products people actually use.
+          I don't just study AI — I ship it. I build native iOS apps in Swift and SwiftUI (and cross-platform ones in React Native and Expo), train the models behind them in PyTorch, and run them on-device with Core ML. A year teaching computer science taught me to explain all of it clearly. Engineering rigor, a designer's eye, and a teacher's clarity — a rare mix that turns product ideas into products people actually use.
         </p>
 
         <div class="flex flex-wrap gap-2 pt-2">
@@ -403,28 +413,28 @@
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
         </div>
         <h3 class="text-[17px] font-semibold mb-2" style="color: var(--ink);">Shipping Real Apps</h3>
-        <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">4 apps live on the App Store — publishing, monetizing, iterating on real user data.</p>
+        <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">6+ apps shipped solo to the App Store and Google Play — product, engineering and design.</p>
       </div>
       <div class="reveal feature-card">
         <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: rgba(175,82,222,0.08);">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#af52de" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 0 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 0 1 12 18Z"/></svg>
         </div>
         <h3 class="text-[17px] font-semibold mb-2" style="color: var(--ink);">AI-First Thinking</h3>
-        <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">From computer vision (YOLOv8) to LLM-powered UX — I ship AI features, not demos.</p>
+        <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">From YOLOv8 computer vision to on-device Core ML and LLM features (OpenAI, Whisper) — I ship AI, not demos.</p>
       </div>
       <div class="reveal feature-card">
         <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: rgba(52,199,89,0.10);">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </div>
         <h3 class="text-[17px] font-semibold mb-2" style="color: var(--ink);">Teaching & Sharing</h3>
-        <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">CS teacher with 1+ year in the classroom. I translate complex tech into results.</p>
+        <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">A year teaching computer science. I translate complex tech into results.</p>
       </div>
       <div class="reveal feature-card">
         <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: rgba(255,149,0,0.10);">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#ff9500" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
         </div>
-        <h3 class="text-[17px] font-semibold mb-2" style="color: var(--ink);">Full-Stack Mobile</h3>
-        <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">React Native, TypeScript, Firebase, RevenueCat — from idea to App Store, end-to-end.</p>
+        <h3 class="text-[17px] font-semibold mb-2" style="color: var(--ink);">Mobile, End to End</h3>
+        <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">Swift and SwiftUI first, React Native and Expo when cross-platform fits, RevenueCat — from idea to App Store, solo.</p>
       </div>
     </div>
   </div>
@@ -447,11 +457,11 @@
     <!-- Stat strip -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16 md:mb-20">
       <div class="reveal feature-card text-center" style="padding: 24px 16px;">
-        <div class="display text-[44px] mb-1 grad-blue">4</div>
-        <div class="text-[13px]" style="color: var(--ink-mute);">Apps on the App Store</div>
+        <div class="display text-[44px] mb-1 grad-blue">6+</div>
+        <div class="text-[13px]" style="color: var(--ink-mute);">Apps shipped</div>
       </div>
       <div class="reveal feature-card text-center" style="padding: 24px 16px;">
-        <div class="display text-[44px] mb-1 grad-blue">1+ yr</div>
+        <div class="display text-[44px] mb-1 grad-blue">1 yr</div>
         <div class="text-[13px]" style="color: var(--ink-mute);">Teaching CS</div>
       </div>
       <div class="reveal feature-card text-center" style="padding: 24px 16px;">
@@ -471,7 +481,7 @@
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
         </div>
         <h3 class="text-[19px] font-semibold mb-2" style="color: var(--ink);">I ship — fast.</h3>
-        <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">From blank Figma to App Store in weeks, not quarters. Four production apps prove it. You get a builder who closes tickets, not one who opens debates.</p>
+        <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">From blank Figma to App Store in weeks, not quarters. 6+ shipped apps prove it. You get a builder who closes tickets, not one who opens debates.</p>
       </div>
       <div class="reveal feature-card">
         <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: rgba(175,82,222,0.08);">
@@ -485,7 +495,7 @@
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m3 9 2.45-4.9A2 2 0 0 1 7.24 3h9.52a2 2 0 0 1 1.79 1.1L21 9"/></svg>
         </div>
         <h3 class="text-[19px] font-semibold mb-2" style="color: var(--ink);">Real product experience.</h3>
-        <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">App Store submissions, RevenueCat subscriptions, Firebase infra, analytics, retention — I know what breaks in production because I own the pager.</p>
+        <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">App Store releases, App Review, RevenueCat purchases, analytics, retention — I know what breaks in production because I own the pager.</p>
       </div>
       <div class="reveal feature-card">
         <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: rgba(255,149,0,0.10);">
@@ -499,7 +509,7 @@
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#ff2d55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
         </div>
         <h3 class="text-[19px] font-semibold mb-2" style="color: var(--ink);">Full-stack mobile, one hire.</h3>
-        <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">React Native, TypeScript, Firebase, RevenueCat, native modules, CI/CD. One person covers the ground it usually takes two or three to hold.</p>
+        <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">Swift, SwiftUI, WidgetKit, Core ML and Metal natively; React Native and Expo cross-platform; RevenueCat throughout — product, engineering and design. One person covers the ground it usually takes two or three to hold.</p>
       </div>
       <div class="reveal feature-card">
         <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: rgba(0,113,227,0.08);">
@@ -556,117 +566,299 @@
     <div class="reveal text-center mb-16 md:mb-20">
       <div class="eyebrow mb-4">The work</div>
       <h2 class="display text-[40px] md:text-[64px] max-w-3xl mx-auto" style="color: var(--ink);">
-        Four apps.<br>
+        6+ apps shipped.<br>
         <span class="grad-blue">Each solves a real problem.</span>
       </h2>
     </div>
 
     <div class="space-y-6">
+      <!-- Elyr -->
+      <div class="reveal product-hero grid grid-cols-1 md:grid-cols-2 items-stretch phone-bg-sand">
+        <div class="p-8 md:p-12 flex flex-col justify-between gap-8">
+          <div>
+            <span class="pill pill-ink mb-4">Widgets · iPhone, iPad &amp; Mac</span>
+            <div class="flex items-center gap-4 mb-3">
+              <img src="src/imports/elyr-icon.png" alt="Elyr app icon" class="w-14 h-14 md:w-16 md:h-16 rounded-[22%] shadow-md">
+              <h3 class="display text-[28px] md:text-[40px]" style="color: var(--ink);">Elyr</h3>
+            </div>
+            <p class="text-[17px] font-medium mb-3" style="color: var(--ink);">Aesthetic Home Widgets</p>
+            <p class="text-[15px] leading-relaxed mb-4" style="color: var(--ink-mute);">Forty-five widgets in twelve styles and fourteen typefaces, for the Home Screen, Lock Screen and Dynamic Island. Interactive widgets, Live Activities, and private by design: health, calendar and mood data never leave the device. One payment, not another subscription.</p>
+            <p class="text-[14px] font-medium" style="color: var(--ink);">1,000+ downloads and 80+ Pro purchases in the first month, with no paid acquisition.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="https://apps.apple.com/app/elyr-aesthetic-home-widgets/id6796691588" target="_blank" class="btn-primary inline-flex items-center gap-2" style="background:#1d1d1f;">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              Download
+            </a>
+            <span class="text-[13px]" style="color: var(--ink-soft);">Swift · SwiftUI · WidgetKit · RevenueCat</span>
+          </div>
+        </div>
+        <div class="flex items-end justify-center p-4 md:p-8 md:min-h-[380px]">
+          <div class="flex items-end gap-2">
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:min(110px,18vw);aspect-ratio:11/24;"><img src="src/imports/elyr1.png" class="w-full h-full object-cover object-top" alt="Elyr clock widget on the Lock Screen"></div>
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:min(110px,18vw);aspect-ratio:11/28;"><img src="src/imports/elyr2.png" class="w-full h-full object-cover object-top" alt="Elyr widgets on a Home Screen"></div>
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:min(110px,18vw);aspect-ratio:11/28;"><img src="src/imports/elyr3.png" class="w-full h-full object-cover object-top" alt="Elyr widgets in a dark style"></div>
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:min(110px,18vw);aspect-ratio:11/24;"><img src="src/imports/elyr4.png" class="w-full h-full object-cover object-top" alt="Elyr widgets in the Slate style"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grade Studio -->
+      <div class="reveal product-hero grid grid-cols-1 md:grid-cols-2 items-stretch phone-bg-teal">
+        <div class="p-8 md:p-12 flex flex-col justify-between gap-8 md:order-2">
+          <div>
+            <span class="pill pill-teal mb-4">Photography · On-device AI</span>
+            <div class="flex items-center gap-4 mb-3">
+              <img src="src/imports/grade-icon.png" alt="Grade Studio app icon" class="w-14 h-14 md:w-16 md:h-16 rounded-[22%] shadow-md">
+              <h3 class="display text-[28px] md:text-[40px]" style="color: var(--ink);">Grade Studio</h3>
+            </div>
+            <p class="text-[17px] font-medium mb-3" style="color: var(--ink);">AI Color Grading &amp; Film Camera</p>
+            <p class="text-[15px] leading-relaxed" style="color: var(--ink-mute);">Professional color grading for the photos you shoot and the ones you already have. An on-device AI editor grades each photo in 14 styles and picks its top three, handling sky, skin and shadows separately. Match the colors of any reference photo, share a look as a short code, or shoot with 56 film and cinema grades live in the viewfinder.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="https://apps.apple.com/app/grade-studio/id6771443625" target="_blank" rel="noopener" class="btn-primary inline-flex items-center gap-2" style="background:#1f6f86;">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              Download
+            </a>
+            <span class="text-[13px]" style="color: var(--ink-soft);">Swift · Metal · Core ML · Core Image</span>
+          </div>
+        </div>
+        <div class="flex items-end justify-center p-4 md:p-8 md:order-1 md:min-h-[380px]">
+          <div class="flex items-end gap-2">
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:min(110px,18vw);aspect-ratio:11/24;"><img src="src/imports/grade1.jpg" class="w-full h-full object-cover object-top" alt="Grade Studio: 50+ looks, one camera" loading="lazy"></div>
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:min(110px,18vw);aspect-ratio:11/28;"><img src="src/imports/grade2.jpg" class="w-full h-full object-cover object-top" alt="Grade Studio: every look, shot live" loading="lazy"></div>
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:min(110px,18vw);aspect-ratio:11/28;"><img src="src/imports/grade3.jpg" class="w-full h-full object-cover object-top" alt="Grade Studio camera with live film grades" loading="lazy"></div>
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:min(110px,18vw);aspect-ratio:11/24;"><img src="src/imports/grade4.jpg" class="w-full h-full object-cover object-top" alt="Grade Studio graded photo saved to the library" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+
       <!-- Nura -->
-      <div class="reveal product-hero grid md:grid-cols-2 items-stretch phone-bg-blue">
+      <div class="reveal product-hero grid grid-cols-1 md:grid-cols-2 items-stretch phone-bg-green">
         <div class="p-8 md:p-12 flex flex-col justify-between gap-8">
           <div>
-            <span class="pill pill-blue mb-4">Nutrition · AI</span>
-            <h3 class="display text-[28px] md:text-[40px] mb-3" style="color: var(--ink);">Nura</h3>
+            <span class="pill pill-green mb-4">Nutrition · AI</span>
+            <div class="flex items-center gap-4 mb-3">
+              <img src="src/imports/nura-icon.png" alt="Nura app icon" class="w-14 h-14 md:w-16 md:h-16 rounded-[22%] shadow-md">
+              <h3 class="display text-[28px] md:text-[40px]" style="color: var(--ink);">Nura</h3>
+            </div>
             <p class="text-[17px] font-medium mb-3" style="color: var(--ink);">Smart Calorie Tracker</p>
-            <p class="text-[15px] leading-relaxed" style="color: var(--ink-mute);">An AI-powered nutrition tracker that lets you log meals by photo or voice, tracks macros, and gives personalized dietary insights. Built with React Native, Firebase, and a custom food database.</p>
+            <p class="text-[15px] leading-relaxed" style="color: var(--ink-mute);">Log any meal in under five seconds: speak it, type it, snap a photo or scan a barcode, and AI works out the calories and macros. A personal AI coach turns your own log into weekly insights, and with no account and no cloud, your log stays on your phone.</p>
           </div>
           <div class="flex flex-wrap items-center gap-3">
-            <a href="https://apps.apple.com/in/app/nura-smart-calorie-tracker/id6770693757" target="_blank" class="btn-primary inline-flex items-center gap-2">
+            <a href="https://apps.apple.com/app/nura-smart-calorie-tracker/id6770693757" target="_blank" rel="noopener" class="btn-primary inline-flex items-center gap-2" style="background:#15803d;">
               <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
               Download
             </a>
-            <span class="text-[13px]" style="color: var(--ink-soft);">React Native · Firebase · RevenueCat</span>
+            <span class="text-[13px]" style="color: var(--ink-soft);">Swift · SwiftUI · HealthKit · WidgetKit</span>
           </div>
         </div>
-        <div class="flex items-end justify-center p-4 md:p-8 min-h-[380px]">
+        <div class="flex items-end justify-center p-4 md:p-8 md:min-h-[380px]">
           <div class="flex items-end gap-2">
-            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:240px;"><img src="src/imports/0x0ss.png" class="w-full h-full object-cover object-top" alt=""></div>
-            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:280px;"><img src="src/imports/0x0ss__4_.png" class="w-full h-full object-cover object-top" alt=""></div>
-            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:280px;"><img src="src/imports/0x0ss__5_.png" class="w-full h-full object-cover object-top" alt=""></div>
-            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:240px;"><img src="src/imports/0x0ss__6_.png" class="w-full h-full object-cover object-top" alt=""></div>
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:min(110px,18vw);aspect-ratio:11/24;"><img src="src/imports/nura1.jpg" class="w-full h-full object-cover object-top" alt="Nura Today screen with daily score" loading="lazy"></div>
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:min(110px,18vw);aspect-ratio:11/28;"><img src="src/imports/nura2.jpg" class="w-full h-full object-cover object-top" alt="Nura: speak, type, snap or scan a meal" loading="lazy"></div>
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:min(110px,18vw);aspect-ratio:11/28;"><img src="src/imports/nura3.jpg" class="w-full h-full object-cover object-top" alt="Nura voice logging" loading="lazy"></div>
+            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:min(110px,18vw);aspect-ratio:11/24;"><img src="src/imports/nura4.jpg" class="w-full h-full object-cover object-top" alt="Nura Progress screen with AI insights" loading="lazy"></div>
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
 
-      <!-- Verve -->
-      <div class="reveal product-hero grid md:grid-cols-2 items-stretch phone-bg-purple">
-        <div class="p-8 md:p-12 flex flex-col justify-between gap-8 md:order-2">
+<!-- ==================== PROJECTS ==================== -->
+<section id="projects" class="py-24 md:py-32" style="background: var(--bg);">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="reveal text-center mb-16 md:mb-20">
+      <div class="eyebrow mb-4">Research &amp; projects</div>
+      <h2 class="display text-[40px] md:text-[64px] max-w-3xl mx-auto" style="color: var(--ink);">
+        The ML behind<br>
+        <span class="grad-blue">the apps.</span>
+      </h2>
+    </div>
+
+    <!-- GradeStudio ML -->
+    <div class="reveal feature-card mb-6" style="padding: 0; overflow: hidden;">
+      <div class="grid grid-cols-1 lg:grid-cols-2">
+        <div class="p-8 md:p-12 flex flex-col gap-6">
           <div>
-            <span class="pill pill-purple mb-4">Computer Vision · AI</span>
-            <h3 class="display text-[28px] md:text-[40px] mb-3" style="color: var(--ink);">Verve</h3>
-            <p class="text-[17px] font-medium mb-3" style="color: var(--ink);">Defy your Fridge</p>
-            <p class="text-[15px] leading-relaxed" style="color: var(--ink-mute);">Point your camera at any ingredients and Verve generates creative recipes using computer vision and AI. No more "what do I cook today?" Built with React Native and YOLOv8-based detection.</p>
+            <span class="pill pill-teal mb-4">Core ML · PyTorch</span>
+            <h3 class="display text-[28px] md:text-[40px] mb-2" style="color: var(--ink);">GradeStudio ML</h3>
+            <p class="text-[17px] font-medium mb-3" style="color: var(--ink);">On-device AI color grading</p>
+            <p class="text-[15px] leading-relaxed" style="color: var(--ink-mute);">The engine inside Grade Studio. It corrects a photo and grades it the way a colorist would, region by region: sky, people, skin and distance each get their own treatment. The network predicts four color LUTs and a bilateral grid that blends them per pixel along the photo's own edges, so no segmentation model has to run on the phone.</p>
           </div>
-          <div class="flex flex-wrap items-center gap-3">
-            <a href="https://apps.apple.com/in/app/verve-defy-your-fridge/id6768292425" target="_blank" class="btn-primary inline-flex items-center gap-2" style="background:#af52de;">
-              <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-              Download
-            </a>
-            <span class="text-[13px]" style="color: var(--ink-soft);">React Native · YOLOv8</span>
+          <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-2xl p-4" style="background: var(--bg-alt);">
+                <div class="display text-[26px] md:text-[30px] grad-blue">28.6 dB</div>
+                <div class="text-[13px] leading-snug mt-1" style="color: var(--ink-mute);">PSNR on held-out photos, vs 25.7 dB for a fixed preset</div>
+              </div>
+              <div class="rounded-2xl p-4" style="background: var(--bg-alt);">
+                <div class="display text-[26px] md:text-[30px] grad-blue">+5.8 dB</div>
+                <div class="text-[13px] leading-snug mt-1" style="color: var(--ink-mute);">on skies, vs one global LUT per photo</div>
+              </div>
+              <div class="rounded-2xl p-4" style="background: var(--bg-alt);">
+                <div class="display text-[26px] md:text-[30px] grad-blue">10.3° → 5.5°</div>
+                <div class="text-[13px] leading-snug mt-1" style="color: var(--ink-mute);">skin hue error, evaluated per skin tone</div>
+              </div>
+              <div class="rounded-2xl p-4" style="background: var(--bg-alt);">
+                <div class="display text-[26px] md:text-[30px] grad-blue">18 MB</div>
+                <div class="text-[13px] leading-snug mt-1" style="color: var(--ink-mute);">Core ML model, fp16, standard ops only</div>
+              </div>
+          </div>
+          <ul class="text-[14px] leading-relaxed space-y-1.5 list-disc pl-5" style="color: var(--ink-mute);">
+            <li>Trained on ~48k photos (Unsplash and Open Images), with skin-aware targets.</li>
+            <li>Matches a reference photo by content (sky to sky, skin to skin): a DINOv2 teacher distilled into a 7.5M-parameter on-device network.</li>
+            <li>An AI editor grades each photo in 14 looks and proposes its top 3.</li>
+          </ul>
+          <div class="flex flex-wrap items-center gap-3 mt-auto">
+            <a href="https://github.com/LivDevGit/GradeStudio" target="_blank" rel="noopener" class="btn-primary inline-flex items-center gap-2" style="background:#1d1d1f;"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg> View on GitHub</a>
+            <span class="text-[13px]" style="color: var(--ink-soft);">Python · PyTorch · Core ML · Metal</span>
           </div>
         </div>
-        <div class="flex items-end justify-center p-4 md:p-8 md:order-1 min-h-[380px]">
-          <div class="flex items-end gap-2">
-            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:240px;"><img src="src/imports/verve1.png" class="w-full h-full object-cover object-top" alt=""></div>
-            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:280px;"><img src="src/imports/verve2.png" class="w-full h-full object-cover object-top" alt=""></div>
-            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:280px;"><img src="src/imports/verve3.png" class="w-full h-full object-cover object-top" alt=""></div>
-            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:240px;"><img src="src/imports/verve4.png" class="w-full h-full object-cover object-top" alt=""></div>
+        <div class="p-6 md:p-10 flex flex-col justify-center phone-bg-teal">
+          <div class="grid grid-cols-2 gap-3">
+              <figure>
+                <img src="src/imports/grademl-0.jpg" alt="Forest photo, original" class="w-full rounded-xl" loading="lazy">
+                <figcaption class="text-[12px] mt-1.5" style="color: var(--ink-soft);">Original</figcaption>
+              </figure>
+              <figure>
+                <img src="src/imports/grademl-1.jpg" alt="Forest photo, ai pick #1: cinestill night" class="w-full rounded-xl" loading="lazy">
+                <figcaption class="text-[12px] mt-1.5" style="color: var(--ink-soft);">AI pick #1: Cinestill Night</figcaption>
+              </figure>
+              <figure>
+                <img src="src/imports/grademl-2.jpg" alt="Forest photo, ai pick #2: portra" class="w-full rounded-xl" loading="lazy">
+                <figcaption class="text-[12px] mt-1.5" style="color: var(--ink-soft);">AI pick #2: Portra</figcaption>
+              </figure>
+              <figure>
+                <img src="src/imports/grademl-3.jpg" alt="Forest photo, ai pick #3: natural" class="w-full rounded-xl" loading="lazy">
+                <figcaption class="text-[12px] mt-1.5" style="color: var(--ink-soft);">AI pick #3: Natural</figcaption>
+              </figure>
           </div>
+          <p class="text-[12px] mt-4" style="color: var(--ink-soft);">The editor's top 3 on a photo it never saw in training. Photo from <a href="https://github.com/LivDevGit/GradeStudio/blob/main/docs/images/CREDITS.md" target="_blank" rel="noopener" class="underline">Unsplash</a>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="reveal feature-card flex flex-col gap-4">
+        <div>
+          <div class="eyebrow mb-3">Bachelor's thesis</div>
+          <h3 class="text-[22px] font-semibold mb-2" style="color: var(--ink);">Autonomous Vehicle Simulation</h3>
+          <p class="text-[15px] font-medium mb-3" style="color: var(--ink);">Lane Assist &amp; Adaptive Cruise Control</p>
+          <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">A 3-DOF vehicle model and 3D simulation in Simulink (Automated Driving Toolbox, Vehicle Dynamics Blockset). A custom nested-PID lane assist, built with no predefined blocks, holds a 1.1 cm mean lateral error and stays stable up to 326 km/h. Adaptive cruise control with predictive braking from stopping distance keeps distance error around 1% at 10 and 15 m/s.</p>
+        </div>
+        <div class="flex flex-wrap gap-2"><span class="pill">MATLAB</span><span class="pill">Simulink</span><span class="pill">PID control</span><span class="pill">ADAS</span></div>
+      </div>
+      <div class="reveal feature-card flex flex-col gap-4">
+        <div>
+          <div class="eyebrow mb-3">Computer vision</div>
+          <h3 class="text-[22px] font-semibold mb-2" style="color: var(--ink);">Plant Disease Detection</h3>
+          <p class="text-[14px] leading-relaxed" style="color: var(--ink-mute);">Trained a YOLOv8 computer vision model to detect plant diseases from images.</p>
+        </div>
+        <div class="flex flex-wrap gap-2"><span class="pill">Python</span><span class="pill">YOLOv8</span><span class="pill">Computer vision</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== EXPERIENCE ==================== -->
+<section id="experience" class="py-24 md:py-32" style="background: var(--bg-alt);">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="reveal text-center mb-16 md:mb-20">
+      <div class="eyebrow mb-4">Experience</div>
+      <h2 class="display text-[40px] md:text-[64px] max-w-3xl mx-auto" style="color: var(--ink);">
+        Built, taught,<br>
+        <span class="grad-blue">and still learning.</span>
+      </h2>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 space-y-6">
+        <div class="reveal feature-card">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-1">
+            <h3 class="text-[19px] font-semibold" style="color: var(--ink);">Independent Mobile App Developer</h3>
+            <span class="text-[13px] font-medium" style="color: var(--ink-soft);">Mar 2026 – Present</span>
+          </div>
+          <div class="text-[14px] font-medium mb-4" style="color: var(--accent);">Self-employed · Licensed Apple &amp; Google Play developer</div>
+          <ul class="text-[14px] leading-relaxed space-y-2 list-disc pl-5" style="color: var(--ink-mute);"><li>6+ apps shipped solo: product, engineering and design.</li><li><span class="font-medium" style="color: var(--ink);">Elyr</span> (iOS, iPadOS &amp; macOS): widgets with Dynamic Island and Live Activities; 1,000+ downloads and 80+ Pro purchases in the first month through organic marketing.</li><li><span class="font-medium" style="color: var(--ink);">Nura</span>: privacy-first nutrition tracker, migrated from React Native to native SwiftUI, with AI insights (OpenAI API), Whisper voice logging, barcode scanning and photo food recognition.</li><li><span class="font-medium" style="color: var(--ink);">Grade Studio</span>: camera app with live photographic styles and an on-device ML color grading engine (Core ML; see Projects).</li></ul>
+        </div>
+        <div class="reveal feature-card">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-1">
+            <h3 class="text-[19px] font-semibold" style="color: var(--ink);">Computer Science Teacher</h3>
+            <span class="text-[13px] font-medium" style="color: var(--ink-soft);">Sep 2025 – Sep 2026</span>
+          </div>
+          <div class="text-[14px] font-medium mb-4" style="color: var(--accent);">Multiple institutions · Iași, Romania</div>
+          <ul class="text-[14px] leading-relaxed space-y-2 list-disc pl-5" style="color: var(--ink-mute);"><li>Taught students computer science fundamentals and algorithmic thinking.</li><li>Adapted complex technical concepts for different age groups.</li></ul>
+        </div>
+        <div class="reveal feature-card">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-1">
+            <h3 class="text-[19px] font-semibold" style="color: var(--ink);">Web Developer Intern</h3>
+            <span class="text-[13px] font-medium" style="color: var(--ink-soft);">Jul 2024 – Sep 2024</span>
+          </div>
+          <div class="text-[14px] font-medium mb-4" style="color: var(--accent);">DeltaTech · Iași, Romania</div>
+          <ul class="text-[14px] leading-relaxed space-y-2 list-disc pl-5" style="color: var(--ink-mute);"><li>Led a team of 3 interns on full-stack web development projects.</li><li>Built responsive web apps with Next.js, React, Node.js and TypeScript, across frontend and backend.</li><li>Implemented real-time features: live chat and push notifications.</li><li>Designed and managed the MongoDB database architecture.</li></ul>
         </div>
       </div>
 
-      <!-- RetroSnap -->
-      <div class="reveal product-hero grid md:grid-cols-2 items-stretch phone-bg-orange">
-        <div class="p-8 md:p-12 flex flex-col justify-between gap-8">
-          <div>
-            <span class="pill pill-orange mb-4">Photography · Skia</span>
-            <h3 class="display text-[28px] md:text-[40px] mb-3" style="color: var(--ink);">RetroSnap</h3>
-            <p class="text-[17px] font-medium mb-3" style="color: var(--ink);">Time in a Frame</p>
-            <p class="text-[15px] leading-relaxed" style="color: var(--ink-mute);">A retro film camera app that applies authentic Fuji-style effects to your photos. Built for the aesthetic-obsessed iPhone photographer.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-3">
-            <a href="https://apps.apple.com/in/app/retrosnap-time-in-a-frame/id6771443625" target="_blank" class="btn-primary inline-flex items-center gap-2" style="background:#ff9500;">
-              <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-              Download
-            </a>
-            <span class="text-[13px]" style="color: var(--ink-soft);">React Native · Skia</span>
+      <div class="space-y-6">
+        <div class="reveal feature-card">
+          <h3 class="text-[19px] font-semibold mb-5" style="color: var(--ink);">Education</h3>
+          <div class="space-y-5">
+            <div>
+              <div class="flex flex-wrap items-baseline justify-between gap-x-3"><span class="text-[15px] font-semibold" style="color: var(--ink);">MSc, Machine Learning, Robotics &amp; Control</span><span class="text-[12px]" style="color: var(--ink-soft);">2025 – Present</span></div>
+              <div class="text-[13px] leading-snug mt-0.5" style="color: var(--ink-mute);">Technical University "Gheorghe Asachi" of Iași</div>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-baseline justify-between gap-x-3"><span class="text-[15px] font-semibold" style="color: var(--ink);">BEng, Automatic Control &amp; Applied Informatics</span><span class="text-[12px]" style="color: var(--ink-soft);">2021 – 2025</span></div>
+              <div class="text-[13px] leading-snug mt-0.5" style="color: var(--ink-mute);">Technical University "Gheorghe Asachi" of Iași · Thesis: Autonomous Vehicle Simulation</div>
+            </div>
           </div>
         </div>
-        <div class="flex items-end justify-center p-4 md:p-8 min-h-[380px]">
-          <div class="flex items-end gap-2">
-            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:240px;"><img src="src/imports/retro1.png" class="w-full h-full object-cover object-top" alt=""></div>
-            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:280px;"><img src="src/imports/retro2.png" class="w-full h-full object-cover object-top" alt=""></div>
-            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:280px;"><img src="src/imports/retro3.png" class="w-full h-full object-cover object-top" alt=""></div>
-            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:240px;"><img src="src/imports/retro4.png" class="w-full h-full object-cover object-top" alt=""></div>
+        <div class="reveal feature-card">
+          <h3 class="text-[19px] font-semibold mb-5" style="color: var(--ink);">Certifications</h3>
+          <div class="space-y-5">
+            <div>
+              <div class="flex flex-wrap items-baseline justify-between gap-x-3"><span class="text-[15px] font-semibold" style="color: var(--ink);">Cambridge C2 Proficiency in English</span><span class="text-[12px]" style="color: var(--ink-soft);"></span></div>
+                          </div>
+            <div>
+              <div class="flex flex-wrap items-baseline justify-between gap-x-3"><span class="text-[15px] font-semibold" style="color: var(--ink);">Teaching Certificate (DPPD)</span><span class="text-[12px]" style="color: var(--ink-soft);">2021 – 2024</span></div>
+              <div class="text-[13px] leading-snug mt-0.5" style="color: var(--ink-mute);">Technical University "Gheorghe Asachi" of Iași</div>
+            </div>
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- Echoes -->
-      <div class="reveal product-hero grid md:grid-cols-2 items-stretch phone-bg-pink">
-        <div class="p-8 md:p-12 flex flex-col justify-between gap-8 md:order-2">
-          <div>
-            <span class="pill pill-pink mb-4">Mental Health · Firebase</span>
-            <h3 class="display text-[28px] md:text-[40px] mb-3" style="color: var(--ink);">Echoes</h3>
-            <p class="text-[17px] font-medium mb-3" style="color: var(--ink);">Listen to yourself</p>
-            <p class="text-[15px] leading-relaxed" style="color: var(--ink-mute);">A mood journal that helps you track your emotional patterns over time. Log emotions daily, visualize your mood history, and develop self-awareness.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-3">
-            <a href="https://apps.apple.com/in/app/echoes-listen-to-yourself/id6773039017" target="_blank" class="btn-primary inline-flex items-center gap-2" style="background:#ff2d55;">
-              <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-              Download
-            </a>
-            <span class="text-[13px]" style="color: var(--ink-soft);">React Native · Firebase</span>
-          </div>
+    <div class="reveal feature-card mt-6">
+      <h3 class="text-[19px] font-semibold mb-6" style="color: var(--ink);">Skills</h3>
+      <div class="grid md:grid-cols-2 gap-x-10 gap-y-7">
+        <div>
+          <h4 class="text-[13px] font-semibold uppercase tracking-wider mb-3" style="color: var(--ink-soft);">AI &amp; LLM</h4>
+          <div class="flex flex-wrap gap-2"><span class="pill">LLMs</span><span class="pill">RAG</span><span class="pill">OpenAI API</span><span class="pill">Tool Calling</span><span class="pill">Structured Outputs</span><span class="pill">Prompt Engineering</span><span class="pill">Whisper</span></div>
         </div>
-        <div class="flex items-end justify-center p-4 md:p-8 md:order-1 min-h-[380px]">
-          <div class="flex items-end gap-2">
-            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:240px;"><img src="src/imports/echoes1.png" class="w-full h-full object-cover object-top" alt=""></div>
-            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:280px;"><img src="src/imports/echoes2.png" class="w-full h-full object-cover object-top" alt=""></div>
-            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:280px;"><img src="src/imports/echoes3.png" class="w-full h-full object-cover object-top" alt=""></div>
-            <div class="rounded-2xl overflow-hidden shadow-lg" style="width:110px;height:240px;"><img src="src/imports/echoes4.png" class="w-full h-full object-cover object-top" alt=""></div>
-          </div>
+        <div>
+          <h4 class="text-[13px] font-semibold uppercase tracking-wider mb-3" style="color: var(--ink-soft);">ML &amp; Vision</h4>
+          <div class="flex flex-wrap gap-2"><span class="pill">Python</span><span class="pill">PyTorch</span><span class="pill">Deep Learning</span><span class="pill">Computer Vision</span><span class="pill">YOLOv8</span><span class="pill">Faster R-CNN</span><span class="pill">Core ML</span><span class="pill">MATLAB</span></div>
+        </div>
+        <div>
+          <h4 class="text-[13px] font-semibold uppercase tracking-wider mb-3" style="color: var(--ink-soft);">Image &amp; Signal</h4>
+          <div class="flex flex-wrap gap-2"><span class="pill">Image Processing</span><span class="pill">OpenCV</span><span class="pill">MATLAB Image Processing Toolbox</span><span class="pill">Pattern Recognition</span><span class="pill">Signal Analysis</span></div>
+        </div>
+        <div>
+          <h4 class="text-[13px] font-semibold uppercase tracking-wider mb-3" style="color: var(--ink-soft);">Control &amp; Automotive</h4>
+          <div class="flex flex-wrap gap-2"><span class="pill">MATLAB/Simulink</span><span class="pill">Automated Driving Toolbox</span><span class="pill">PID</span><span class="pill">MPC</span><span class="pill">ADAS (ACC</span><span class="pill">LKA)</span><span class="pill">Vehicle Dynamics</span></div>
+        </div>
+        <div>
+          <h4 class="text-[13px] font-semibold uppercase tracking-wider mb-3" style="color: var(--ink-soft);">Programming &amp; Math</h4>
+          <div class="flex flex-wrap gap-2"><span class="pill">C++</span><span class="pill">Python</span><span class="pill">Swift</span><span class="pill">TypeScript</span><span class="pill">JavaScript</span><span class="pill">OOP</span><span class="pill">Statistics</span><span class="pill">Linear Algebra</span></div>
+        </div>
+        <div>
+          <h4 class="text-[13px] font-semibold uppercase tracking-wider mb-3" style="color: var(--ink-soft);">Mobile</h4>
+          <div class="flex flex-wrap gap-2"><span class="pill">Swift</span><span class="pill">SwiftUI</span><span class="pill">WidgetKit</span><span class="pill">ActivityKit</span><span class="pill">Live Activities</span><span class="pill">React Native</span><span class="pill">Expo</span><span class="pill">iOS</span><span class="pill">Android</span><span class="pill">RevenueCat</span></div>
+        </div>
+        <div>
+          <h4 class="text-[13px] font-semibold uppercase tracking-wider mb-3" style="color: var(--ink-soft);">Web &amp; Tools</h4>
+          <div class="flex flex-wrap gap-2"><span class="pill">React</span><span class="pill">Next.js</span><span class="pill">Node.js</span><span class="pill">MongoDB</span><span class="pill">Firebase</span><span class="pill">Git</span><span class="pill">Linux</span><span class="pill">Figma</span><span class="pill">Jira</span><span class="pill">Agile / Scrum</span></div>
         </div>
       </div>
     </div>

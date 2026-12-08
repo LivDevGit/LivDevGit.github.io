@@ -3,22 +3,18 @@
 import { motion } from 'motion/react'
 import { Card } from './ui/card'
 import { ImageWithFallback } from './figma/ImageWithFallback'
-import nura1 from '../../imports/0x0ss.png'
-import nura2 from '../../imports/0x0ss__4_.png'
-import nura3 from '../../imports/0x0ss__5_.png'
-import nura4 from '../../imports/0x0ss__6_.png'
-import verve1 from '../../imports/verve1.png'
-import verve2 from '../../imports/verve2.png'
-import verve3 from '../../imports/verve3.png'
-import verve4 from '../../imports/verve4.png'
-import retro1 from '../../imports/retro1.png'
-import retro2 from '../../imports/retro2.png'
-import retro3 from '../../imports/retro3.png'
-import retro4 from '../../imports/retro4.png'
-import echoes1 from '../../imports/echoes1.png'
-import echoes2 from '../../imports/echoes2.png'
-import echoes3 from '../../imports/echoes3.png'
-import echoes4 from '../../imports/echoes4.png'
+import grade1 from '../../imports/grade1.jpg'
+import grade2 from '../../imports/grade2.jpg'
+import grade3 from '../../imports/grade3.jpg'
+import grade4 from '../../imports/grade4.jpg'
+import nura1 from '../../imports/nura1.jpg'
+import nura2 from '../../imports/nura2.jpg'
+import nura3 from '../../imports/nura3.jpg'
+import nura4 from '../../imports/nura4.jpg'
+import elyr1 from '../../imports/elyr1.png'
+import elyr2 from '../../imports/elyr2.png'
+import elyr3 from '../../imports/elyr3.png'
+import elyr4 from '../../imports/elyr4.png'
 
 const AppleIcon = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 shrink-0">
@@ -153,64 +149,49 @@ function AppCard({ title, description, tags, appStoreUrl, phones, phoneBg, accen
 
 const apps: Omit<AppCardProps, 'index'>[] = [
   {
-    title: 'Nura — Smart Calorie Tracker',
+    title: 'Elyr — Aesthetic Home Widgets',
     description:
-      'An AI-powered nutrition tracker that lets you log meals by photo or voice, tracks macros, and gives personalized dietary insights. Built with React Native, Firebase, and a custom food database.',
-    tags: ['React Native', 'AI', 'Firebase', 'RevenueCat'],
-    appStoreUrl: 'https://apps.apple.com/in/app/nura-smart-calorie-tracker/id6770693757',
+      'Forty-five widgets in twelve styles and fourteen typefaces for iPhone, iPad and Mac. Interactive widgets, Live Activities, and private by design. 1,000+ downloads and 80+ Pro purchases in the first month.',
+    tags: ['Swift', 'SwiftUI', 'WidgetKit', 'RevenueCat'],
+    appStoreUrl: 'https://apps.apple.com/app/elyr-aesthetic-home-widgets/id6796691588',
     phones: [
-      { src: nura1, alt: 'Nura daily dashboard with score and calorie balance' },
-      { src: nura2, alt: 'Nura smart AI insights' },
-      { src: nura3, alt: 'Nura calorie stats' },
-      { src: nura4, alt: 'Nura progress tracking' },
+      { src: elyr1, alt: 'Elyr clock widget on the Lock Screen' },
+      { src: elyr2, alt: 'Elyr widgets on a Home Screen' },
+      { src: elyr3, alt: 'Elyr widgets in a dark style' },
+      { src: elyr4, alt: 'Elyr widgets in the Slate style' },
     ],
-    phoneBg: '#e4ddd2',
-    accent: 'emerald',
-  },
-  {
-    title: 'Verve — Defy your Fridge',
-    description:
-      'Point your camera at any ingredients and Verve generates creative recipes using computer vision and AI. No more "what do I cook today?" Built with React Native and YOLOv8-based detection.',
-    tags: ['Computer Vision', 'React Native', 'AI', 'Recipe Generation'],
-    appStoreUrl: 'https://apps.apple.com/in/app/verve-defy-your-fridge/id6768292425',
-    phones: [
-      { src: verve1, alt: 'Verve home — scan ingredients' },
-      { src: verve2, alt: 'Verve recipe results' },
-      { src: verve3, alt: 'Verve recipe detail' },
-      { src: verve4, alt: 'Verve chef ideas' },
-    ],
-    phoneBg: '#d8d3c0',
-    accent: 'violet',
-  },
-  {
-    title: 'RetroSnap — Time in a Frame',
-    description:
-      'A retro film camera app that applies authentic Fuji-style effects to your photos. Built for the aesthetic-obsessed iPhone photographer.',
-    tags: ['React Native', 'Photography', 'Skia'],
-    appStoreUrl: 'https://apps.apple.com/in/app/retrosnap-time-in-a-frame/id6771443625',
-    phones: [
-      { src: retro1, alt: 'RetroSnap camera — document the now' },
-      { src: retro2, alt: 'RetroSnap develop the memory' },
-      { src: retro3, alt: 'RetroSnap retro filter result' },
-      { src: retro4, alt: 'RetroSnap save to gallery' },
-    ],
-    phoneBg: '#c9935c',
+    phoneBg: '#efe2c9',
     accent: 'amber',
   },
   {
-    title: 'Echoes — Listen to yourself',
+    title: 'Grade Studio — AI Color Grading',
     description:
-      'A mood journal that helps you track your emotional patterns over time. Log emotions daily, visualize your mood history, and develop self-awareness.',
-    tags: ['React Native', 'Mental Health', 'Firebase'],
-    appStoreUrl: 'https://apps.apple.com/in/app/echoes-listen-to-yourself/id6773039017',
+      'Professional color grading for the photos you shoot and the ones you already have. An on-device AI editor grades each photo in 14 styles, matches the colors of any reference photo, and shoots 56 film and cinema grades live in the viewfinder.',
+    tags: ['Swift', 'Metal', 'Core ML', 'Core Image'],
+    appStoreUrl: 'https://apps.apple.com/app/grade-studio/id6771443625',
     phones: [
-      { src: echoes1, alt: 'Echoes emotion picker — how are you feeling today' },
-      { src: echoes2, alt: 'Echoes write your echo' },
-      { src: echoes3, alt: 'Echoes mood history' },
-      { src: echoes4, alt: 'Echoes insights' },
+      { src: grade1, alt: 'Grade Studio: 50+ looks, one camera' },
+      { src: grade2, alt: 'Grade Studio: every look, shot live' },
+      { src: grade3, alt: 'Grade Studio camera with live film grades' },
+      { src: grade4, alt: 'Grade Studio graded photo saved to the library' },
     ],
-    phoneBg: '#b8a090',
-    accent: 'pink',
+    phoneBg: '#dcebef',
+    accent: 'violet',
+  },
+  {
+    title: 'Nura — Smart Calorie Tracker',
+    description:
+      'Log any meal in under five seconds: speak it, type it, snap a photo or scan a barcode, and AI works out the calories and macros. Weekly AI insights from your own log, with no account and no cloud.',
+    tags: ['Swift', 'SwiftUI', 'HealthKit', 'WidgetKit'],
+    appStoreUrl: 'https://apps.apple.com/app/nura-smart-calorie-tracker/id6770693757',
+    phones: [
+      { src: nura1, alt: 'Nura Today screen with daily score' },
+      { src: nura2, alt: 'Nura: speak, type, snap or scan a meal' },
+      { src: nura3, alt: 'Nura voice logging' },
+      { src: nura4, alt: 'Nura Progress screen with AI insights' },
+    ],
+    phoneBg: '#dcf3e4',
+    accent: 'emerald',
   },
 ]
 
@@ -228,7 +209,7 @@ export function AppsSection() {
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">My Apps</h2>
           <div className="w-24 h-1 bg-gradient-to-r from-emerald-400 to-teal-400 mx-auto rounded-full mb-6" />
           <p className="text-gray-400 max-w-xl mx-auto text-lg">
-            4 apps live on the App Store — each solving a real problem.
+            6+ apps shipped — each solving a real problem.
           </p>
         </motion.div>
 
