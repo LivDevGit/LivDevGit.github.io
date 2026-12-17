@@ -1,0 +1,8 @@
+# Every crawler is welcome, AI search bots included (GPTBot, OAI-SearchBot,
+# ClaudeBot, PerplexityBot, Google-Extended, Bingbot).
+User-agent: *
+Allow: /
+# An older, undeployed React export of the site
+Disallow: /src/
+
+Sitemap: https://livdevgit.github.io/sitemap.xml

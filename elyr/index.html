@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elyr — Aesthetic Home Widgets for iPhone, iPad and Mac</title>
+<meta name="description" content="Elyr is a widget app for iPhone, iPad and Mac: 45 aesthetic Home Screen and Lock Screen widgets in 12 styles and 14 typefaces. Free to start, Pro is a one-time purchase, and personal data never leaves the device.">
+<meta name="theme-color" content="#1a1917">
+<meta name="apple-itunes-app" content="app-id=6796691588">
+<link rel="canonical" href="https://livdevgit.github.io/elyr/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://livdevgit.github.io/elyr/">
+<meta property="og:title" content="Elyr — Aesthetic Home Widgets for iPhone, iPad and Mac">
+<meta property="og:description" content="45 widgets in 12 styles and 14 typefaces. One payment, not another subscription.">
+<meta property="og:image" content="https://livdevgit.github.io/assets/elyr-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Elyr widgets: a clock, a countdown, a quote, the moon phase and a year progress card">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/base.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MobileApplication",
+      "@id": "https://livdevgit.github.io/elyr/#app",
+      "name": "Elyr — Aesthetic Home Widgets",
+      "alternateName": "Elyr",
+      "description": "A widget app for iPhone, iPad and Mac with 45 Home Screen and Lock Screen widgets in 12 styles and 14 typefaces. Free to start; Elyr Pro is a one-time purchase.",
+      "url": "https://livdevgit.github.io/elyr/",
+      "installUrl": "https://apps.apple.com/app/elyr-aesthetic-home-widgets/id6796691588",
+      "sameAs": [
+        "https://apps.apple.com/app/elyr-aesthetic-home-widgets/id6796691588",
+        "https://github.com/LivDevGit/elyr"
+      ],
+      "image": "https://livdevgit.github.io/assets/img/elyr-icon.webp",
+      "screenshot": [
+        "https://livdevgit.github.io/assets/img/elyr1.webp",
+        "https://livdevgit.github.io/assets/img/elyr2.webp",
+        "https://livdevgit.github.io/assets/img/elyr3.webp"
+      ],
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "iOS 17, iPadOS 17, macOS 14",
+      "datePublished": "2026-08-15",
+      "inLanguage": [
+        "en",
+        "ro"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://livdevgit.github.io/#person"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://livdevgit.github.io/elyr/#faq",
+      "about": {
+        "@id": "https://livdevgit.github.io/elyr/#app"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Elyr free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Elyr is free to download. Clock, Year, Countdown, Christmas and Quotes are free forever, in four styles. Elyr Pro is a one-time purchase, not a subscription, that unlocks the other forty widgets, every style and every typeface, plus everything added later. A placed widget never stops working over a failed payment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Elyr work on iPad and Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Elyr runs on iPhone, iPad and Mac, and one Pro purchase covers all three. It requires iOS 17 or macOS 14. iPad and Mac also get five widgets for the large 8×4 card."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Elyr have interactive and Lock Screen widgets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Tally, Mood, Quotes, Focus and Music answer a tap without opening the app. Most widgets also have a Lock Screen form, and a running Focus session counts down as a Live Activity in the Dynamic Island."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Elyr private?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Elyr has no account, no ads and no tracking, only anonymous counts. Health, calendar, reminders, contacts, music and mood data never leave the device. Weather uses a city you choose, so Elyr never asks for your location. Tally, mood and preferences sync through iCloud, not a server of ours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who makes Elyr?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Liviu Iorga, an independent iOS developer and ML engineer in Iași, Romania. Elyr is built natively in Swift and SwiftUI with WidgetKit. More about Liviu and his other apps."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></symbol>
+</svg>
+
+<nav class="nav fixed top-0 left-0 right-0 z-50" aria-label="Main">
+  <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2.5" aria-label="Liviu Iorga, home">
+      <img src="/assets/img/logo.webp" alt="" width="28" height="28" class="w-7 h-7" style="border-radius: 6px;">
+      <span class="serif text-[20px]" style="letter-spacing: -0.01em;">Liviu Iorga</span>
+    </a>
+    <div class="flex items-center gap-7">
+      <a href="/#apps" class="nav-link">Apps</a>
+      <a href="/#contact" class="nav-link">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section class="pt-24 md:pt-32">
+  <div class="max-w-6xl mx-auto px-6">
+    <article class="app app-elyr">
+      <div class="grid md:grid-cols-12 gap-8 md:gap-10 p-8 md:p-12 pb-0 md:pb-0">
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-4 mb-4">
+            <img src="/assets/img/elyr-icon.webp" alt="Elyr app icon" width="128" height="128" class="app-icon w-14 h-14 md:w-16 md:h-16">
+            <h1 class="serif text-[26px] sm:text-[36px]">Elyr</h1>
+          </div>
+          <p class="text-[17px] font-medium mb-1">Aesthetic Home Widgets</p>
+          <p class="text-[15px] mute mb-8">Widgets for iPhone, iPad and Mac</p>
+          <dl class="app-stats grid grid-cols-3 nums">
+            <div class="flex flex-col justify-between pt-4 pr-3"><dt class="text-[13px] mute">Downloads</dt><dd class="serif text-[26px] lg:text-[36px] mt-1 whitespace-nowrap">1,000+</dd></div>
+            <div class="flex flex-col justify-between pt-4 px-3"><dt class="text-[13px] mute">Pro purchases</dt><dd class="serif text-[26px] lg:text-[36px] mt-1 whitespace-nowrap">80+</dd></div>
+            <div class="flex flex-col justify-between pt-4 pl-3"><dt class="text-[13px] mute">Free to Pro</dt><dd class="serif text-[26px] lg:text-[36px] mt-1 whitespace-nowrap">~8%</dd></div>
+          </dl>
+          <p class="text-[13px] mute mt-3">First month after launch (Aug 15, 2026), with no paid acquisition.</p>
+        </div>
+        <div class="md:col-span-7 flex flex-col gap-6">
+          <p class="text-[17px] leading-relaxed max-w-[54ch]">Elyr is a widget app for iPhone, iPad and Mac, made by independent developer Liviu Iorga. It has forty-five widgets for the Home Screen, Lock Screen and Dynamic Island, each in three sizes, twelve styles and fourteen typefaces. One number or one image per widget, nothing competing for your attention.</p>
+          <p class="text-[15px] leading-relaxed mute max-w-[54ch]">Free to start. Elyr Pro is one payment, not another subscription.</p>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a href="https://apps.apple.com/app/elyr-aesthetic-home-widgets/id6796691588" target="_blank" rel="noopener" class="btn"><svg class="w-4 h-4" aria-hidden="true"><use href="#i-apple"/></svg>Download on the App Store<span class="sr-only"> (opens in a new tab)</span></a>
+            <span class="stack mono mute"><span>iOS 17+</span><span>macOS 14+</span><span>English</span><span>Romanian</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="shots" role="region" aria-label="Elyr screenshots">
+        <div class="shot"><img src="/assets/img/elyr1.webp" alt="Elyr clock widget on the Lock Screen" width="480" height="1040"></div>
+        <div class="shot"><img src="/assets/img/elyr2.webp" alt="Elyr widgets on a Home Screen" width="480" height="1040"></div>
+        <div class="shot"><img src="/assets/img/elyr3.webp" alt="Elyr widgets in a dark style" width="480" height="1040"></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="inside" class="pt-16 md:pt-20">
+  <div class="max-w-6xl mx-auto px-6">
+    <header class="sec-head">
+      <h2 class="serif">What’s inside</h2>
+      <p>Every widget is built around one number or one image, and every one comes in light and dark.</p>
+    </header>
+    <div class="mb-14" style="border-bottom: 1px solid var(--line);">
+      <article class="grid md:grid-cols-12 gap-2 md:gap-6 pb-8">
+        <div class="md:col-span-3 mono soft pt-1.5">45 widgets</div>
+        <div class="md:col-span-9">
+          <h3 class="serif text-[26px] mb-4">Widgets for the Home Screen</h3>
+          <ul class="bullets text-[15px] leading-relaxed space-y-2 mute max-w-[54ch]">
+            <li>Weather, Feels Like, Rain, UV Index, Wind, Daylight and Golden Hour, for a city you choose.</li>
+            <li>Up Next, Reminders and Birthdays from your calendar and contacts.</li>
+            <li>Clock, Date, World Clock, Countdown, Since, Year and Season.</li>
+            <li>Activity, Move, Heart, Sleep and Bedtime from Apple Health.</li>
+            <li>Focus, Tally, Streak, Mood and Quotes, with 233 lines from Marcus Aurelius, Rumi and Dickinson.</li>
+            <li>Moon, Name Day, Battery, Storage, Music, Hue, Christmas and Evergreen.</li>
+            <li>Combined cards: Today, Up Next · Weather, Body, Morning, and Duo, where you pick both halves.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="hair grid md:grid-cols-12 gap-2 md:gap-6 py-8">
+        <div class="md:col-span-3 mono soft pt-1.5">Tap to use</div>
+        <div class="md:col-span-9">
+          <h3 class="serif text-[26px] mb-4">Interactive, Lock Screen and Dynamic Island</h3>
+          <ul class="bullets text-[15px] leading-relaxed space-y-2 mute max-w-[54ch]">
+            <li>Tally, Mood, Quotes, Focus and Music answer a tap without opening the app.</li>
+            <li>Most widgets have a Lock Screen form: a gauge, a line by the clock, or a rectangle.</li>
+            <li>A running Focus session counts down as a Live Activity in the Dynamic Island.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="hair grid md:grid-cols-12 gap-2 md:gap-6 py-8">
+        <div class="md:col-span-3 mono soft pt-1.5">iPad and Mac</div>
+        <div class="md:col-span-9">
+          <h3 class="serif text-[26px] mb-4">Five for the 8×4 card</h3>
+          <ul class="bullets text-[15px] leading-relaxed space-y-2 mute max-w-[54ch]">
+            <li>Desk, Week, Agenda, Meridian and This Mac (This iPad, on an iPad).</li>
+            <li>One app and one purchase across iPhone, iPad and Mac.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="hair grid md:grid-cols-12 gap-2 md:gap-6 py-8">
+        <div class="md:col-span-3 mono soft pt-1.5">12 × 14</div>
+        <div class="md:col-span-9">
+          <h3 class="serif text-[26px] mb-4">Styles and typefaces</h3>
+          <ul class="bullets text-[15px] leading-relaxed space-y-2 mute max-w-[54ch]">
+            <li>Glass, Paper, Holiday, Sand, Clay, Moss, Jade, Mist, Slate, Velvet, Line and Ink.</li>
+            <li>SF Pro Rounded, Space Grotesk, Bebas Neue, JetBrains Mono, Anton, Orbitron and eight others.</li>
+            <li>The gallery shows every widget full size in each of them before you add it.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="pb-16 md:pb-20">
+  <div class="max-w-6xl mx-auto px-6">
+    <header class="sec-head">
+      <h2 class="serif">Questions</h2>
+      <p>About price, devices and privacy. Last updated December 2026.</p>
+    </header>
+    <div style="border-bottom: 1px solid var(--line);">
+      <article class="grid md:grid-cols-12 gap-2 md:gap-6 pb-8">
+        <h3 class="md:col-span-4 serif text-[26px]">Is Elyr free?</h3>
+        <p class="md:col-span-8 text-[15px] leading-relaxed mute max-w-[54ch]">Elyr is free to download. Clock, Year, Countdown, Christmas and Quotes are free forever, in four styles. Elyr Pro is a one-time purchase, not a subscription, that unlocks the other forty widgets, every style and every typeface, plus everything added later. A placed widget never stops working over a failed payment.</p>
+      </article>
+      <article class="hair grid md:grid-cols-12 gap-2 md:gap-6 py-8">
+        <h3 class="md:col-span-4 serif text-[26px]">Does Elyr work on iPad and Mac?</h3>
+        <p class="md:col-span-8 text-[15px] leading-relaxed mute max-w-[54ch]">Yes. Elyr runs on iPhone, iPad and Mac, and one Pro purchase covers all three. It requires iOS 17 or macOS 14. iPad and Mac also get five widgets for the large 8×4 card.</p>
+      </article>
+      <article class="hair grid md:grid-cols-12 gap-2 md:gap-6 py-8">
+        <h3 class="md:col-span-4 serif text-[26px]">Does Elyr have interactive and Lock Screen widgets?</h3>
+        <p class="md:col-span-8 text-[15px] leading-relaxed mute max-w-[54ch]">Yes. Tally, Mood, Quotes, Focus and Music answer a tap without opening the app. Most widgets also have a Lock Screen form, and a running Focus session counts down as a Live Activity in the Dynamic Island.</p>
+      </article>
+      <article class="hair grid md:grid-cols-12 gap-2 md:gap-6 py-8">
+        <h3 class="md:col-span-4 serif text-[26px]">Is Elyr private?</h3>
+        <p class="md:col-span-8 text-[15px] leading-relaxed mute max-w-[54ch]">Elyr has no account, no ads and no tracking, only anonymous counts. Health, calendar, reminders, contacts, music and mood data never leave the device. Weather uses a city you choose, so Elyr never asks for your location. Tally, mood and preferences sync through iCloud, not a server of ours.</p>
+      </article>
+      <article class="hair grid md:grid-cols-12 gap-2 md:gap-6 py-8">
+        <h3 class="md:col-span-4 serif text-[26px]">Who makes Elyr?</h3>
+        <p class="md:col-span-8 text-[15px] leading-relaxed mute max-w-[54ch]">Liviu Iorga, an independent iOS developer and ML engineer in Iași, Romania. Elyr is built natively in Swift and SwiftUI with WidgetKit. <a href="/" class="link" style="color: var(--ink);">More about Liviu and his other apps</a>.</p>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer style="background: var(--ink); color: var(--elyr-text);">
+  <div class="max-w-6xl mx-auto px-6 py-10 text-[13px] flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <span><a href="/" class="serif text-[17px]" style="color: var(--paper);">Liviu Iorga</a> · iOS developer and ML engineer · Iași, Romania</span>
+    <span class="flex flex-wrap gap-x-6 gap-y-2">
+      <a href="https://github.com/LivDevGit" target="_blank" rel="noopener" class="hover:text-white">GitHub ↗<span class="sr-only"> (opens in a new tab)</span></a>
+      <a href="https://www.linkedin.com/in/liviu-andrei-iorga-panaite-36214b2b6" target="_blank" rel="noopener" class="hover:text-white">LinkedIn ↗<span class="sr-only"> (opens in a new tab)</span></a>
+      <span>© 2026</span>
+    </span>
+  </div>
+</footer>
+</body>
+</html>

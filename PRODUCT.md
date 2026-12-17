@@ -30,7 +30,8 @@ One engineer with four edges that rarely come together, all of which the site mu
 
 ## Operating Context
 
-- A static single page (`index.html`, with Tailwind compiled to `assets/site.css`) hosted on GitHub Pages at LivDevGit.github.io. Sections: Hero (with an App Store shelf), Apps, Research, Experience, Contact. The CV is deliberately not published on the site (it carries private contact details); LinkedIn stands in for it.
+- A static site hosted on GitHub Pages at LivDevGit.github.io: the portfolio (`index.html`) and an Elyr product page (`elyr/index.html`). Both share `assets/base.css` and the compiled Tailwind in `assets/site.css`. Portfolio sections: Hero (with an App Store shelf), Apps, Research, Experience, Contact.
+- For search and AI search: `robots.txt`, `sitemap.xml`, `llms.txt`, and JSON-LD in each page (Person, MobileApplication, FAQPage). When app facts or counts change, update them in the page, its JSON-LD and `llms.txt` together, and bump `lastmod` in the sitemap. The CV is deliberately not published on the site (it carries private contact details); LinkedIn stands in for it.
 - Visitors arrive from CVs, LinkedIn and App Store links, on desktop and phones.
 - `src/` holds an older React (Figma export) version of the site that is not deployed; it mirrors the Apps data.
 

@@ -1,0 +1,16 @@
+# Liviu Iorga
+
+> Liviu Iorga is an independent iOS developer and ML engineer in Iași, Romania. He builds native iOS apps with AI inside, and has six apps on the App Store, including Elyr, Grade Studio and Nura. He is open to full-time mobile and AI roles and to freelance work.
+
+## Apps
+
+- [Elyr — Aesthetic Home Widgets](https://livdevgit.github.io/elyr/): a widget app for iPhone, iPad and Mac with 45 Home Screen and Lock Screen widgets in 12 styles and 14 typefaces. Free to download; Elyr Pro is a one-time purchase, not a subscription. Health, calendar and mood data never leave the device. 1,000+ downloads in its first month (launched Aug 15, 2026). [App Store](https://apps.apple.com/app/elyr-aesthetic-home-widgets/id6796691588)
+- [Grade Studio](https://livdevgit.github.io/#grade): AI color grading and film camera for iPhone, with Liviu's own on-device grading model (PyTorch, Core ML, Metal), reference color matching and 56 live film and cinema grades. [App Store](https://apps.apple.com/app/grade-studio/id6771443625)
+- [Nura - Smart Calorie Tracker](https://livdevgit.github.io/#nura): logs meals by voice, text, photo or barcode, with AI insights; the log stays on the phone. [App Store](https://apps.apple.com/app/nura-smart-calorie-tracker/id6770693757)
+- [All six apps on the App Store](https://apps.apple.com/developer/liviu-iorga/id1896557716): Elyr, Grade Studio, Nura, Verve, Forma and Echoes.
+
+## About
+
+- [Portfolio](https://livdevgit.github.io/): shipped apps, research, experience and contact.
+- [GitHub](https://github.com/LivDevGit)
+- [LinkedIn](https://www.linkedin.com/in/liviu-andrei-iorga-panaite-36214b2b6)

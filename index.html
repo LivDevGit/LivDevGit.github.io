@@ -18,408 +18,130 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<!-- Tailwind is compiled, not loaded at runtime. After changing classes in this file, rebuild with:
-     npx tailwindcss@3 --content index.html -o assets/site.css --minify -->
+<!-- Tailwind is compiled, not loaded at runtime. After changing classes in any page, rebuild with:
+     npx tailwindcss@3 --content index.html,elyr/index.html -o assets/site.css --minify
+     Shared component styles live in assets/base.css. -->
 <link rel="stylesheet" href="assets/site.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --paper:       #f4f1ea;  /* warm paper */
-    --paper-deep:  #ebe6db;  /* inset blocks */
-    --field:       #fbf9f4;  /* form fields */
-    --ink:         #1a1917;  /* near-black ink */
-    --ink-mute:    #57524b;  /* body secondary, 6.9:1 */
-    --ink-soft:    #6b665e;  /* labels, 5.0:1 */
-    --line:        #d8d1c4;  /* hairlines (decorative) */
-    --line-strong: #7a746a;  /* control borders, 3.7:1 on --paper-deep */
-    --accent:      #d6431f;  /* vermilion: current state, focus, errors */
-    --accent-ink:  #b3361a;  /* vermilion for small text, 5.4:1 */
-    --ok:          #2f6b45;
-
-    /* App tones */
-    --elyr:        #1a1917;
-    --elyr-text:   #a9a398;
-    --grade:       #d7e3e0;
-    --grade-ink:   #1f5f6e;
-    --nura:        #dfe9e1;  /* pale sage, sits with Nura's green screenshots */
-
-    --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
-    --sans:  'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --mono:  'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-  }
-
-  html { background: var(--paper); }
-  @media (prefers-reduced-motion: no-preference) {
-    html { scroll-behavior: smooth; }
-  }
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    caret-color: var(--accent);
-    accent-color: var(--accent-ink);
-  }
-  section[id], article[id], form[id] { scroll-margin-top: 72px; }
-  ::selection { background: var(--accent); color: #fff; }
-  h1, h2, h3, h4 { text-wrap: balance; }
-  p, li, dd { text-wrap: pretty; }
-
-  /* ---------- Type: one scale (12 data · 13 small · 15 body-sm · 17 body · 20 lead · 26 title · 36 headline · display) ---------- */
-  .serif {
-    font-family: var(--serif);
-    font-optical-sizing: auto;
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    line-height: 1.08;
-  }
-  .display { font-size: clamp(40px, 5vw, 64px); letter-spacing: -0.03em; line-height: 1.02; }
-  .mono {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.02em;
-    font-variant-numeric: tabular-nums;
-  }
-  .label {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--ink-soft);
-  }
-  .mute { color: var(--ink-mute); }
-  .soft { color: var(--ink-soft); }
-  .nums { font-variant-numeric: tabular-nums; }
-
-  /* ---------- Rules ---------- */
-  .rule    { border-top: 1px solid var(--ink); }
-  .hair    { border-top: 1px solid var(--line); }
-  .hair-b  { border-bottom: 1px solid var(--line); }
-
-  /* ---------- Section header: heading left, lede right ---------- */
-  .sec-head {
-    display: grid;
-    gap: 20px;
-    padding-top: 24px;
-    border-top: 1px solid var(--ink);
-    margin-bottom: 48px;
-  }
-  @media (min-width: 768px) {
-    .sec-head { grid-template-columns: 7fr 5fr; gap: 40px; align-items: end; margin-bottom: 64px; }
-  }
-  .sec-head h2 { font-size: clamp(36px, 4.5vw, 56px); }
-  .sec-head p { font-size: 17px; line-height: 1.6; color: var(--ink-mute); max-width: 46ch; }
-  .sec-head.compact { margin-bottom: 32px; }
-  .sec-head.compact h2 { font-size: 36px; }
-
-  /* ---------- Lists ---------- */
-  .bullets li { position: relative; padding-left: 20px; }
-  .bullets li::before {
-    content: "";
-    position: absolute;
-    left: 2px;
-    top: 0.7em;
-    width: 5px;
-    height: 5px;
-    background: var(--ink-soft);
-  }
-
-  /* ---------- Buttons and links ---------- */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 12px 22px;
-    border-radius: 6px;
-    font-size: 15px;
-    font-weight: 500;
-    background: var(--ink);
-    color: var(--paper);
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-  .btn:hover { background: var(--accent-ink); color: #fff; }
-  .btn:disabled { opacity: 0.6; cursor: progress; }
-  .link {
-    font-weight: 500;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
-    text-decoration-color: var(--line-strong);
-    transition: text-decoration-color 0.2s ease, color 0.2s ease;
-  }
-  .link:hover { text-decoration-color: var(--accent); color: var(--accent-ink); }
-
-  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
-
-  /* ---------- Nav ---------- */
-  .nav {
-    background: var(--paper);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav-link {
-    display: inline-block;
-    padding: 10px 0;
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--ink-mute);
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 6px;
-    transition: color 0.2s ease, text-decoration-color 0.2s ease;
-  }
-  .nav-link:hover { color: var(--ink); }
-  .nav-link[aria-current="true"] { color: var(--accent-ink); text-decoration-color: var(--accent); }
-  #mobileMenu .nav-link { display: block; padding: 12px 0; font-size: 17px; }
-  #mobileMenu .nav-link + .nav-link { border-top: 1px solid var(--line); }
-  #mobileToggle .i-close { display: none; }
-  #mobileToggle[aria-expanded="true"] .i-open { display: none; }
-  #mobileToggle[aria-expanded="true"] .i-close { display: block; }
-
-  /* ---------- Tags ---------- */
-  .tags { font-size: 15px; color: var(--ink-mute); line-height: 1.8; }
-
-  /* ---------- App shelf (hero) ---------- */
-  .shelf li + li { border-top: 1px solid var(--line); }
-  @media (min-width: 1024px) {
-    .shelf li + li { border-top: 0; border-left: 1px solid var(--line); }
-    .shelf a { padding-left: 16px; padding-right: 16px; }
-    .shelf li:first-child a { margin-left: -16px; }
-  }
-  .shelf a { transition: background-color 0.2s ease; }
-  .shelf a:hover { background: var(--paper-deep); }
-  .shelf a:hover .shelf-go { color: var(--accent-ink); }
-
-  /* ---------- App panels ---------- */
-  .app { border-radius: 10px; overflow: hidden; }
-  .app-elyr  { background: var(--elyr);  color: var(--paper); }
-  .app-grade { background: var(--grade); }
-  .app-nura  { background: var(--nura); }
-  .app-elyr .mute, .app-elyr .soft, .app-elyr .label { color: var(--elyr-text); }
-  .app-elyr .btn { background: var(--paper); color: var(--ink); }
-  .app-elyr .btn:hover { background: var(--accent-ink); color: #fff; }
-  .app-grade .btn { background: var(--grade-ink); }
-  .app-grade .btn:hover { background: var(--ink); }
-  .app-icon { border-radius: 22%; box-shadow: 0 0 0 1px rgba(26,25,23,0.08); }
-  .app-elyr .app-icon { box-shadow: 0 0 0 1px rgba(244,241,234,0.2); }
-  .note { border-top: 1px solid rgba(26,25,23,0.14); }
-  .app-stats { border-top: 1px solid rgba(26,25,23,0.14); }
-  .app-stats > div + div { border-left: 1px solid rgba(26,25,23,0.14); }
-  .app-elyr .app-stats, .app-elyr .app-stats > div + div { border-color: rgba(244,241,234,0.18); }
-
-  /* Research stats: one column on phones, two from 640px */
-  .stat-grid { display: grid; border-top: 1px solid var(--ink); }
-  .stat-grid > div { padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .stat-grid > div:last-child { border-bottom: 0; }
-  @media (min-width: 640px) {
-    .stat-grid { grid-template-columns: 1fr 1fr; }
-    .stat-grid > div:nth-child(odd) { padding-right: 16px; }
-    .stat-grid > div:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--line); }
-    .stat-grid > div:nth-last-child(-n+2) { border-bottom: 0; }
-  }
-
-  /* Tech stacks (mono) and skill lists (sans): items set apart by wide gaps, never broken inside, no separator glyphs */
-  .stack, .tags { display: flex; flex-wrap: wrap; column-gap: 1.25em; row-gap: 0.15em; }
-  .stack span, .tags span { white-space: nowrap; }
-
-  /* Screenshots sit in a row and bleed off the bottom of the panel */
-  .shots {
-    display: flex;
-    gap: 16px;
-    height: 360px;
-    padding: 40px 32px 0;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    scroll-padding: 0 32px;
-    scrollbar-width: thin;
-    scrollbar-color: var(--line-strong) transparent;
-  }
-  @media (min-width: 768px) {
-    .shots { height: 420px; justify-content: safe center; padding: 48px 48px 0; }
-  }
-  .shot {
-    flex: 0 0 auto;
-    width: clamp(176px, 56vw, 220px);
-    aspect-ratio: 480 / 1040;
-    border-radius: 24px 24px 0 0;
-    overflow: hidden;
-    scroll-snap-align: start;
-    box-shadow: 0 0 0 1px rgba(26,25,23,0.12), 0 12px 32px -12px rgba(26,25,23,0.25);
-  }
-  .app-elyr .shot { box-shadow: 0 0 0 1px rgba(244,241,234,0.15); }
-  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-
-  /* ---------- Technical detail ---------- */
-  .tech summary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    font-size: 15px;
-    font-weight: 500;
-    cursor: pointer;
-    list-style: none;
-  }
-  .tech summary::-webkit-details-marker { display: none; }
-  .tech summary::before {
-    content: "";
-    width: 7px; height: 7px;
-    border-right: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
-    transform: rotate(-45deg);
-    transition: transform 0.2s ease;
-  }
-  .tech[open] summary::before { transform: rotate(45deg); }
-
-  /* ---------- Before/after compare ---------- */
-  .compare {
-    --pos: 50%;
-    position: relative;
-    width: 100%;
-    max-width: 340px;
-    aspect-ratio: 255 / 340;
-    margin: 0 auto;
-    border-radius: 6px;
-    overflow: hidden;
-    touch-action: pan-y;
-  }
-  .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .compare .after { clip-path: inset(0 0 0 var(--pos)); }
-  .compare .divider {
-    position: absolute;
-    top: 0; bottom: 0;
-    left: var(--pos);
-    width: 2px;
-    margin-left: -1px;
-    background: #fff;
-    pointer-events: none;
-  }
-  .compare .divider::after {
-    content: "";
-    position: absolute;
-    top: 50%; left: 50%;
-    width: 28px; height: 28px;
-    margin: -14px 0 0 -14px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 2px 8px rgba(26,25,23,0.35);
-  }
-  .compare { cursor: ew-resize; }
-  .compare input[type="range"] {
-    position: absolute;
-    inset: 0;
-    width: 100%; height: 100%;
-    margin: 0;
-    opacity: 0;
-    pointer-events: none;  /* pointer input is handled on .compare; the range serves keyboard and screen readers */
-  }
-  .compare:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .compare .tag {
-    position: absolute;
-    top: 10px;
-    padding: 3px 8px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 500;
-    background: rgba(26,25,23,0.72);
-    color: #fff;
-    pointer-events: none;
-  }
-  .pick {
-    min-height: 44px;
-    padding: 8px;
-    text-align: center;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--grade-ink);
-    box-shadow: inset 0 0 0 1px var(--grade-ink);
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-  .pick:hover { background: rgba(31,95,110,0.1); }
-  .pick[aria-pressed="true"] { background: var(--grade-ink); color: #fff; }
-
-  /* ---------- Form ---------- */
-  .field > label, .field legend {
-    display: block;
-    margin-bottom: 6px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--ink-mute);
-  }
-  .field input[type="text"], .field input[type="email"], .field textarea {
-    width: 100%;
-    background: var(--field);
-    border: 1px solid var(--line-strong);
-    border-radius: 6px;
-    padding: 12px 14px;
-    font-size: 17px;
-    color: var(--ink);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  .field input:hover, .field textarea:hover { border-color: var(--ink-soft); }
-  .field input:focus-visible, .field textarea:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 0;
-    border-color: transparent;
-  }
-  .field input[aria-invalid="true"], .field textarea[aria-invalid="true"] {
-    border-color: var(--accent-ink);
-    box-shadow: inset 0 0 0 1px var(--accent-ink);
-  }
-  .field .err {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 6px;
-    font-size: 13px;
-    color: var(--accent-ink);
-  }
-  .field .err[hidden] { display: none; }
-  .chip { position: relative; }
-  .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .chip { display: flex; }
-  .chip span {
-    flex: 1;
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 8px 14px;
-    border-radius: 6px;
-    font-size: 15px;
-    background: var(--field);
-    box-shadow: inset 0 0 0 1px var(--line-strong);
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-  .chip span:hover { box-shadow: inset 0 0 0 1px var(--ink); }
-  .chip input:checked + span { background: var(--ink); color: var(--paper); box-shadow: none; }
-  .chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
-  #formStatus:empty { display: none; }
-  #formStatus a { text-decoration: underline; text-underline-offset: 3px; }
-
-  /* Skip link */
-  .skip {
-    position: absolute;
-    left: 16px; top: 8px;
-    z-index: 60;
-    padding: 10px 16px;
-    border-radius: 6px;
-    background: var(--ink);
-    color: var(--paper);
-    font-size: 15px;
-    font-weight: 500;
-    transform: translateY(-200%);
-  }
-  .skip:focus { transform: none; }
-</style>
+<link rel="stylesheet" href="assets/base.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://livdevgit.github.io/#website",
+      "url": "https://livdevgit.github.io/",
+      "name": "Liviu Iorga",
+      "publisher": {
+        "@id": "https://livdevgit.github.io/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://livdevgit.github.io/#person",
+      "name": "Liviu Iorga",
+      "url": "https://livdevgit.github.io/",
+      "image": "https://livdevgit.github.io/assets/img/portrait.webp",
+      "jobTitle": "iOS Developer and ML Engineer",
+      "description": "Independent iOS developer and ML engineer who builds native iOS apps with AI inside. Six apps on the App Store, including Elyr, Grade Studio and Nura.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Iași",
+        "addressCountry": "RO"
+      },
+      "knowsAbout": [
+        "iOS development",
+        "Swift",
+        "SwiftUI",
+        "WidgetKit",
+        "Core ML",
+        "Machine learning",
+        "React Native"
+      ],
+      "sameAs": [
+        "https://github.com/LivDevGit",
+        "https://www.linkedin.com/in/liviu-andrei-iorga-panaite-36214b2b6",
+        "https://apps.apple.com/developer/liviu-iorga/id1896557716"
+      ]
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://livdevgit.github.io/elyr/#app",
+      "name": "Elyr — Aesthetic Home Widgets",
+      "alternateName": "Elyr",
+      "description": "A widget app for iPhone, iPad and Mac with 45 Home Screen and Lock Screen widgets in 12 styles and 14 typefaces. Free to start; Elyr Pro is a one-time purchase.",
+      "url": "https://livdevgit.github.io/elyr/",
+      "installUrl": "https://apps.apple.com/app/elyr-aesthetic-home-widgets/id6796691588",
+      "sameAs": [
+        "https://apps.apple.com/app/elyr-aesthetic-home-widgets/id6796691588"
+      ],
+      "image": "https://livdevgit.github.io/assets/img/elyr-icon.webp",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "iOS 17, iPadOS 17, macOS 14",
+      "datePublished": "2026-08-15",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://livdevgit.github.io/#person"
+      }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://livdevgit.github.io/#grade",
+      "name": "Grade Studio",
+      "alternateName": "Grade Studio",
+      "description": "AI color grading and film camera for iPhone: an on-device grading model, reference color matching, and 56 live film and cinema grades.",
+      "url": "https://livdevgit.github.io/#grade",
+      "installUrl": "https://apps.apple.com/app/grade-studio/id6771443625",
+      "sameAs": [
+        "https://apps.apple.com/app/grade-studio/id6771443625"
+      ],
+      "image": "https://livdevgit.github.io/assets/img/grade-icon.webp",
+      "applicationCategory": "PhotographyApplication",
+      "operatingSystem": "iOS 18",
+      "datePublished": "2026-05-23",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://livdevgit.github.io/#person"
+      }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://livdevgit.github.io/#nura",
+      "name": "Nura - Smart Calorie Tracker",
+      "alternateName": "Nura",
+      "description": "Calorie and macro tracker for iPhone that logs meals by voice, text, photo or barcode, with AI insights and a log that stays on the device.",
+      "url": "https://livdevgit.github.io/#nura",
+      "installUrl": "https://apps.apple.com/app/nura-smart-calorie-tracker/id6770693757",
+      "sameAs": [
+        "https://apps.apple.com/app/nura-smart-calorie-tracker/id6770693757"
+      ],
+      "image": "https://livdevgit.github.io/assets/img/nura-icon.webp",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "iOS 17",
+      "datePublished": "2026-06-11",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://livdevgit.github.io/#person"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -556,6 +278,7 @@
             <p class="text-[15px] leading-relaxed mute max-w-[54ch]">Forty-five widgets in twelve styles and fourteen typefaces, for the Home Screen, Lock Screen and Dynamic Island. Interactive widgets, Live Activities, and private by design: health, calendar and mood data never leave the device. One payment, not another subscription.</p>
             <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
               <a href="https://apps.apple.com/app/elyr-aesthetic-home-widgets/id6796691588" target="_blank" rel="noopener" class="btn"><svg class="w-4 h-4" aria-hidden="true"><use href="#i-apple"/></svg>Download on the App Store<span class="sr-only"> (Elyr, opens in a new tab)</span></a>
+              <a href="elyr/" class="link">More about Elyr</a>
               <span class="stack mono mute"><span>Swift</span><span>SwiftUI</span><span>WidgetKit</span><span>RevenueCat</span></span>
             </div>
           </div>
